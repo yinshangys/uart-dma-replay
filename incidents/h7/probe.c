@@ -72,7 +72,17 @@ static void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *u, uint16_t n)
     observed.size = n;
 }
 
+/* The pinned HAL_DMA_Abort compares DMAmuxRequestGen to 0U. Some GCC
+ * versions diagnose this null pointer constant. Keep the warning visible
+ * without editing the extracted HAL or relaxing checks on the fixture. */
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 7
+#pragma GCC diagnostic push
+#pragma GCC diagnostic warning "-Wpointer-compare"
+#endif
 #include "branches.inc"
+#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ >= 7
+#pragma GCC diagnostic pop
+#endif
 
 static void disable_stream(DMA_HandleTypeDef *dma)
 {
