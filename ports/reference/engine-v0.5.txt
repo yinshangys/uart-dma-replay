@@ -1,0 +1,203 @@
+"""Byte-clock model, host C adapter and portable, self-checking replay files."""
+import ctypes as ct
+from dataclasses import dataclass
+import functools
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from run import BUILD, ROOT, PINS, HT, TC, IDLE, NAMES, U8, U16, compile_lib, upstream
+
+SCHEMA = "uart-dma/v1"
+BY_NAME = {v: k for k, v in NAMES.items()}
+LIMIT = 65535
+MAX_EVENTS = 2 * LIMIT
+DEFAULT = ROOT / "receiver.c"
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def integer(x, lo, hi):
+    return type(x) is int and lo <= x <= hi
+
+
+def check_ring(n):
+    require(integer(n, 8, 512) and n % 2 == 0, "ring must be even, 8..512")
+
+
+@dataclass(frozen=True)
+class Case:
+    ring: int
+    bursts: tuple
+    delay: int = 0
+    ht_delay: int = 0
+
+    def __post_init__(self):
+        check_ring(self.ring)
+        require(all(integer(d, 0, self.ring // 2 - 1) for d in (self.delay, self.ht_delay)),
+                "each delay must be shorter than half a ring")
+        require(isinstance(self.bursts, tuple) and self.bursts and
+                all(integer(b, 1, LIMIT) for b in self.bursts)
+                and sum(self.bursts) <= LIMIT, "expected positive bursts totalling 1..65535")
+
+
+def schedule(case):
+    """Delay service by completed bytes, capped at IDLE; never pass another DMA IRQ."""
+    half = case.ring // 2
+    next_boundary = half
+    end = 0
+    for count in case.bursts:
+        end += count
+        while next_boundary <= end:
+            kind = HT if next_boundary % case.ring else TC
+            wait = case.ht_delay if kind == HT else case.delay
+            yield min(end, next_boundary + wait), kind
+            next_boundary += half
+        yield end, IDLE
+
+
+@functools.lru_cache(None)
+def hal(label):
+    require(label in PINS, "unknown HAL revision")
+    BUILD.mkdir(exist_ok=True)
+    return upstream(label)
+
+
+def capture(case, label="model"):
+    lib = None if label == "model" else hal(label)
+    if lib:
+        lib.hal_reset(case.ring)
+    events = []
+    for at, kind in schedule(case):
+        remaining = case.ring - (at % case.ring)
+        pos = lib.hal_event(kind, remaining) if lib else (at % case.ring or case.ring)
+        require(0 <= pos <= case.ring, "invalid HAL cursor")
+        events.append((at, kind, pos))
+    return events
+
+
+def pattern(size, n=128):
+    # Encode the lap separately so the same slot changes on every adjacent lap.
+    return bytes(((i % n) * 73 + 19 + 2 * (i // n)) & 255 for i in range(size))
+
+
+@functools.lru_cache(None)
+def load_receiver(path=DEFAULT):
+    """Build only a locally specified, trusted C adapter. Trace metadata is inert."""
+    path = Path(path).resolve()
+    BUILD.mkdir(exist_ok=True)
+    key = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    lib = compile_lib(path, "rx_" + key)
+    lib.rx_reset.argtypes, lib.rx_reset.restype = [U16], None
+    lib.rx_event.argtypes = [U8, U16, ct.POINTER(U8), ct.POINTER(U8)]
+    lib.rx_event.restype = U16
+    return lib
+
+
+def verdict(tx, rx):
+    if tx == rx:
+        return {"kind": "pass", "offset": None, "received": len(rx)}
+    for p, (a, b) in enumerate(zip(tx, rx)):
+        if a != b:
+            return {"kind": "mismatch", "offset": p, "received": len(rx)}
+    return {"kind": "short" if len(rx) < len(tx) else "extra",
+            "offset": min(len(tx), len(rx)), "received": len(rx)}
+
+
+def execute(app, n, tx, events, record=False):
+    """Reconstruct the DMA ring before each callback, then compare *output* bytes."""
+    ring, out = (U8 * n)(), (U8 * n)()
+    got = bytearray()
+    logged = []
+    written = 0
+    app.rx_reset(n)
+    for at, kind, pos in events:
+        # The last n bytes are enough even across an unobserved full lap.
+        for i in range(max(written, at - n), at):
+            ring[i % n] = tx[i]
+        written = at
+        count = app.rx_event(kind, pos, ring, out)
+        require(count <= n, "adapter returned more bytes than allowed")
+        chunk = bytes(out[:count])
+        require(len(got) + count <= LIMIT, "RX trace exceeds 65535 bytes; use shorter input")
+        got.extend(chunk)
+        if record:
+            logged.append({"at": at, "irq": NAMES[kind], "pos": pos, "out": chunk.hex()})
+    require(written == len(tx), "capture ends before the last TX byte")
+    return verdict(tx, got), logged
+
+
+def make_trace(case, adapter=DEFAULT, label="model", name=None, *, tx=None, events=None):
+    if tx is None:
+        tx = pattern(sum(case.bursts), case.ring)
+    require(len(tx) == sum(case.bursts), "TX length does not equal burst sum")
+    if events is None:
+        events = capture(case, label)
+    result, rows = execute(load_receiver(adapter), case.ring, tx, events, record=True)
+    src = "L4 " + label + " " + PINS[label][0][:7] if label in PINS else label
+    return {"schema": SCHEMA, "name": name or f"{src} / {Path(adapter).name} / {len(tx)} B",
+            "ring": case.ring, "tx": tx.hex(), "events": rows, "source": src,
+            "adapter": Path(adapter).name, "bursts": list(case.bursts), "delay": case.delay,
+            "ht_delay": case.ht_delay, "result": result}
+
+
+def hex_bytes(value):
+    require(isinstance(value, str) and len(value) <= LIMIT * 2 and
+            len(value) % 2 == 0 and re.fullmatch("[0-9a-fA-F]*", value), "invalid hex bytes")
+    return bytes.fromhex(value)
+
+
+def validate(obj):
+    require(isinstance(obj, dict) and obj.get("schema") == SCHEMA, "unknown trace format")
+    for field in ("name", "source", "adapter"):
+        require(isinstance(obj.get(field), str) and 0 < len(obj[field]) <= 512, "invalid " + field)
+    require(isinstance(obj.get("bursts"), list), "missing bursts")
+    case = Case(obj.get("ring"), tuple(obj["bursts"]), obj.get("delay"), obj.get("ht_delay", 0))
+    tx = hex_bytes(obj.get("tx"))
+    require(len(tx) == sum(case.bursts), "wrong TX length")
+    items = obj.get("events")
+    require(isinstance(items, list) and 0 < len(items) <= MAX_EVENTS, "invalid event count")
+    events, rx, prev = [], bytearray(), 0
+    for row in items:
+        require(isinstance(row, dict), "invalid event")
+        at, kind, pos = (row.get(k) for k in ("at", "irq", "pos"))
+        require(integer(at, prev, len(tx)) and isinstance(kind, str) and kind in BY_NAME
+                and integer(pos, 0, case.ring), "invalid event bounds or order")
+        chunk = hex_bytes(row.get("out"))
+        require(len(chunk) <= case.ring and len(rx) + len(chunk) <= LIMIT, "invalid event output")
+        prev = at
+        events.append((at, BY_NAME[kind], pos))
+        rx.extend(chunk)
+    require(prev == len(tx), "incomplete trace")
+    reported = obj.get("result")
+    require(isinstance(reported, dict) and type(reported.get("received")) is int and
+            (reported.get("offset") is None or type(reported["offset"]) is int)
+            and reported == verdict(tx, rx), "stored result contradicts TX/RX")
+    return case, tx, events
+
+
+def read_trace(path):
+    require(path.stat().st_size <= 16 * 1024 * 1024, "trace exceeds 16 MiB")
+    obj = json.loads(path.read_text(encoding="utf-8-sig"))
+    validate(obj)
+    return obj
+
+
+def save_trace(path, obj):
+    validate(obj)
+    path.parent.mkdir(exist_ok=True, parents=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def replay(obj, adapter=DEFAULT):
+    case, tx, events = validate(obj)
+    fresh = make_trace(case, adapter, obj["source"], obj["name"], tx=tx, events=events)
+    if obj.get("timing") == "observed":
+        fresh["timing"] = "observed"
+    drift = next((i for i, (a, b) in enumerate(zip(obj["events"], fresh["events"]))
+                  if a["out"].lower() != b["out"]), None)
+    return fresh, drift

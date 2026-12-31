@@ -1,0 +1,21 @@
+{
+  "port": "COM6",
+  "backend": "powershell",
+  "baud": 1000000,
+  "block_sha256": "d1434d0afd148235ae6288a7a276ed63f6e0604e442f7e0cd2e988cbe1cc87ce",
+  "blocks": 2,
+  "written": 4194304,
+  "milestones": [
+    [
+      2097152,
+      23235
+    ],
+    [
+      4194304,
+      46462
+    ]
+  ],
+  "elapsed_ms": 46812,
+  "host_complete": true,
+  "board_verified": false
+}

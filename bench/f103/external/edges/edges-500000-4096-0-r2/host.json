@@ -1,0 +1,12 @@
+{
+  "nbytes": 4096,
+  "frames": 128,
+  "sha256": "a4fa738aa3dc5f53d3dd1a84541d2217290c0867e03a1429b25c484a594a3b52",
+  "port": "COM6",
+  "baud": 500000,
+  "backend": "powershell",
+  "written": 4096,
+  "elapsed_ms": 484.0,
+  "host_complete": true,
+  "board_verified": false
+}

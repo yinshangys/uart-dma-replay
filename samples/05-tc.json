@@ -1,0 +1,38 @@
+{
+  "schema": "uart-dma/v1",
+  "name": "应用错误 · 全满回调延后一个字节",
+  "ring": 128,
+  "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a15",
+  "events": [
+    {
+      "at": 64,
+      "irq": "HT",
+      "pos": 64,
+      "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"
+    },
+    {
+      "at": 129,
+      "irq": "TC",
+      "pos": 1,
+      "out": "539ce52e77c009529be42d76bf08519ae32c75be075099e22b74bd064f98e12a73bc054e97e02972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a"
+    },
+    {
+      "at": 129,
+      "irq": "IDLE",
+      "pos": 1,
+      "out": ""
+    }
+  ],
+  "source": "model",
+  "adapter": "bad_tc.c",
+  "bursts": [
+    129
+  ],
+  "delay": 1,
+  "ht_delay": 0,
+  "result": {
+    "kind": "short",
+    "offset": 128,
+    "received": 128
+  }
+}

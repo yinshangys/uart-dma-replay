@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="398" viewBox="0 0 1040 398" role="img" aria-labelledby="title desc">
+<title id="title">STM32F103 IDLE experiment · 接收与复核</title>
+<desc id="desc">A DMA interrupt or USART IDLE wakes the producer. Accepted bytes enter the FIFO, a single consumer decodes frames, and event records are saved in SRAM. Python checks the capture and produces the offline timeline.</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+<rect x="0" y="0" width="1040" height="398" rx="0" fill="#f5f9f8"/>
+<rect x="0" y="0" width="1040" height="224" rx="0" fill="#0a2431"/>
+<text x="34" y="41" font-size="19" fill="#71e6bd" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">01   STM32F103</text>
+<text x="210" y="41" font-size="18" fill="#d4e8e8" font-weight="700" text-anchor="start" letter-spacing="0" class="text">接收路径</text>
+<text x="1005" y="41" font-size="17" fill="#95dbf2" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">USART1  /  CIRCULAR DMA  /  C11</text>
+<path d="M36 60h968" stroke="#294c58" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="104" y="131" font-size="23" fill="#f5faf9" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">UART RX</text>
+<text x="104" y="160" font-size="17" fill="#c2dadd" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">串口接收</text>
+<text x="305" y="131" font-size="23" fill="#f5faf9" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">DMA ring</text>
+<text x="305" y="160" font-size="17" fill="#c2dadd" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">128 B 环形区</text>
+<text x="520" y="131" font-size="23" fill="#f5faf9" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">ISR</text>
+<text x="520" y="160" font-size="17" fill="#c2dadd" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">中断取数</text>
+<text x="732" y="131" font-size="23" fill="#f5faf9" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">FIFO</text>
+<text x="732" y="160" font-size="17" fill="#c2dadd" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">单生产者队列</text>
+<text x="928" y="131" font-size="23" fill="#f5faf9" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Parser</text>
+<text x="928" y="160" font-size="17" fill="#c2dadd" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">解帧与校验</text>
+<path d="M177 124h39" stroke="#71e6bd" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M222 124l-9 -5v10z" fill="#71e6bd"/>
+<path d="M382 124h39" stroke="#71e6bd" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M427 124l-9 -5v10z" fill="#71e6bd"/>
+<path d="M597 124h39" stroke="#71e6bd" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M642 124l-9 -5v10z" fill="#71e6bd"/>
+<path d="M800 124h39" stroke="#71e6bd" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M845 124l-9 -5v10z" fill="#71e6bd"/>
+<path d="M57 94h14V76h19v18h15V76h37" stroke="#71e6bd" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M293 93a14 14 0 1 1 23 1" stroke="#71e6bd" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M315 96l-1 -10 9 5z" fill="#71e6bd"/>
+<text x="520" y="93" font-size="16" fill="#71e6bd" font-weight="700" text-anchor="middle" letter-spacing="0" class="mono">HT · TC · IDLE</text>
+<text x="928" y="93" font-size="16" fill="#71e6bd" font-weight="700" text-anchor="middle" letter-spacing="0" class="mono">COBS + CRC</text>
+<rect x="685" y="79" width="9" height="15" rx="2" fill="#71e6bd"/>
+<rect x="697" y="79" width="9" height="15" rx="2" fill="#71e6bd"/>
+<rect x="709" y="79" width="9" height="15" rx="2" fill="#71e6bd"/>
+<rect x="721" y="79" width="9" height="15" rx="2" fill="#71e6bd"/>
+<rect x="733" y="79" width="9" height="15" rx="2" fill="#71e6bd"/>
+<rect x="745" y="79" width="9" height="15" rx="2" fill="#71e6bd"/>
+<rect x="757" y="79" width="9" height="15" rx="2" fill="#345b67"/>
+<rect x="769" y="79" width="9" height="15" rx="2" fill="#345b67"/>
+<circle cx="520" cy="177" r="3.5" fill="#95dbf2"/>
+<circle cx="928" cy="177" r="3.5" fill="#95dbf2"/>
+<path d="M520 177v23h245M928 177v23H765v24" stroke="#95dbf2" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<circle cx="765" cy="200" r="4" fill="#95dbf2"/>
+<path d="M765 224v26" stroke="#007966" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 6"/>
+<path d="M759 249h12l-6 9z" fill="#007966"/>
+<text x="34" y="258" font-size="19" fill="#007966" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">02   HOST</text>
+<text x="161" y="258" font-size="18" fill="#476473" font-weight="700" text-anchor="start" letter-spacing="0" class="text">离线复核</text>
+<text x="765" y="294" font-size="23" fill="#112e3b" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">SRAM capture</text>
+<text x="765" y="322" font-size="17" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">事件轨迹与寄存器快照</text>
+<text x="765" y="358" font-size="17" fill="#007966" font-weight="700" text-anchor="middle" letter-spacing="0" class="mono">ST-Link  /  SWD</text>
+<text x="469" y="294" font-size="23" fill="#112e3b" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Python checks</text>
+<text x="469" y="322" font-size="17" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">核对日志与发送基准</text>
+<text x="469" y="358" font-size="17" fill="#007966" font-weight="700" text-anchor="middle" letter-spacing="0" class="mono">triage.py</text>
+<text x="169" y="294" font-size="23" fill="#112e3b" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Event replay</text>
+<text x="169" y="322" font-size="17" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="text">定位首次异常</text>
+<text x="169" y="358" font-size="17" fill="#007966" font-weight="700" text-anchor="middle" letter-spacing="0" class="mono">workbench.html</text>
+<path d="M340 301h-41" stroke="#007966" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M293 301l9 -5v10z" fill="#007966"/>
+<path d="M635 301h-41" stroke="#007966" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M588 301l9 -5v10z" fill="#007966"/>
+</svg>

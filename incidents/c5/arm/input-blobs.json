@@ -1,0 +1,43 @@
+{
+  "digests": {
+    "hal|hal/stm32c5xx_hal_def.h": "1d6ca0502249aab50d5f82bb2568a53d1429e238",
+    "device|Include/stm32c5xx.h": "95147f9ee8e95c5a2c82b06d53b689ad1b2a6e42",
+    "hal|hal/stm32_hal.h": "a72918fa72f207f82639eff335fede42a1e264b0",
+    "hal|hal/stm32c5xx_hal_uart.h": "d624e9fa9435e52006230d9f0648ab191893caba",
+    "hal|ll/stm32c5xx_ll_lpuart.h": "eb255579f7b4cd0a6cd3735953fe952220b16984",
+    "hal|ll/stm32c5xx_ll_usart.h": "f5b8fadab3d320718b059e072d98ff22f2feaa50",
+    "hal|hal/stm32c5xx_hal_rcc.h": "6494fc15d78b6fba7228bf5f12dac6296e2ea33a",
+    "hal|hal/stm32c5xx_hal.h": "cd4c9a8b06b6eb44555bfaaea3267569f2d3fd89",
+    "hal|ll/stm32c5xx_ll_rcc.h": "e5ed45e8dcd6f7d60a624138eeee38f239fe7ca7",
+    "device|Include/system_stm32c5xx.h": "f20577e78a9d327ba013386a8f12b9382d6a60eb",
+    "hal|ll/stm32c5xx_ll_system.h": "43619dca15b33606f6824cfc8c0c98098f636cd7",
+    "hal|ll/stm32c5xx_ll_bus.h": "456b6684c38354f0f38f5c291fd5954800f29feb",
+    "hal|ll/stm32c5xx_ll_pwr.h": "e7e49da24d0b4c05f0283f4dd26c1cc3e7953c23",
+    "cmsis|CMSIS/Core/Include/core_cm33.h": "a3cc4cb1f6ca4bf5d88dcd7e977cdf68e6f42611",
+    "hal|ll/stm32c5xx_ll_utils.h": "8d8fbe0abfc8f6a716693cb0a1b5c86d34295afd",
+    "device|Include/stm32c542xx.h": "0b0c072ce0c40b568ab30b06c4d02d91f1e404d1",
+    "hal|templates/common/stm32c5xx_hal_conf.h": "72c06782830a9d8b8df7b4fa1679a92e5a490096",
+    "hal|templates/common/stm32_assert.h": "d7ccab91c59f5700e353f319243d358aa7062e14",
+    "cmsis|CMSIS/Core/Include/cmsis_compiler.h": "662e568750d5f28b81da006e7fd4e1f2f911c1ed",
+    "cmsis|CMSIS/Core/Include/m-profile/armv8m_mpu.h": "2b4707854b7f6e2889e0d8e14907ce751a45d041",
+    "cmsis|CMSIS/Core/Include/cmsis_version.h": "849a8a4a15d3fe3a80d58289b7f6236b0c13ea0b",
+    "cmsis|CMSIS/Core/Include/cmsis_clang.h": "872e16c838a02067abd657f951cc0f63b3c6f5d0",
+    "cmsis|CMSIS/Core/Include/m-profile/cmsis_clang_m.h": "221edeee0438a4f99e0471c32c248c459e698c3f",
+    "hal|ll/stm32c5xx_ll_dma.h": "42366b9a0dd652a9b772c4095f8e178dfdbb4228",
+    "hal|hal/stm32c5xx_hal_dma.h": "3ba048d983e0c8f95824ab320298a62e5a6c58de"
+  },
+  "refs": {
+    "hal": [
+      "STMicroelectronics/stm32c5xx-drivers",
+      "f048b294b326c05be9ec46ed3f8e6f5fc0edf138"
+    ],
+    "device": [
+      "STMicroelectronics/stm32c5xx-dfp",
+      "0f46405"
+    ],
+    "cmsis": [
+      "ARM-software/CMSIS_6",
+      "v6.2.0"
+    ]
+  }
+}

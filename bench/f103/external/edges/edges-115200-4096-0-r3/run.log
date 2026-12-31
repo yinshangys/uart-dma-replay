@@ -1,0 +1,54 @@
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+0
+adapter speed: 1000 kHz
+Info : STLINK V2J48S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.214343
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : clock speed 950 kHz
+Info : SWD DPIDR 0x1ba01477
+Info : [stm32f1x.cpu] Cortex-M3 r1p1 processor detected
+Info : [stm32f1x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : [stm32f1x.cpu] Examination succeed
+Info : [stm32f1x.cpu] gdb port disabled
+CASE=edges-115200-4096-0-r3
+0xe000ed00: 411fc231 
+0xe0042000: 20036410 
+0x1ffff7e0: 0040 
+[stm32f1x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08001120 msp: 0x20005000
+8192 bytes written at address 0x20000000
+downloaded 8192 bytes in 0.137196s (58.311 KiB/s)
+Warn : not enough working area available(requested 52)
+verified 8192 bytes in 0.125407s (63.792 KiB/s)
+dumped 8192 bytes in 0.125560s (63.715 KiB/s)
+32 bytes written at address 0x20003fe0
+downloaded 32 bytes in 0.001129s (27.679 KiB/s)
+Warn : not enough working area available(requested 52)
+verified 32 bytes in 0.001422s (21.976 KiB/s)
+0x20003fe0: 1831f103 00000003 0001c200 00001000 0000022c 00000000 00000003 1830212f 
+msp (/32): 0x20003fe0
+xpsr (/32): 0x01000000
+0
+STREAM_READY
+[stm32f1x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x200003fc msp: 0x20003fe0
+0x20004000: 50415353 00000000 411fc231 20036410 1831f103 00000003 0001c200 00001000 
+0x20004020: 0000022c 00000000 00000003 1830212f 0038840a 00000004 00000001 00000001 
+0x20004040: 00000300 00000000 0000ffff 00000090 00000000 01682bc0 016d47a0 00000002 
+0x20004060: 31912b12 450e40b9 4fe24963 5ab55661 72876c08 8ead81af 9dd69756 acfea22a 
+0x20004080: c2a5b5a7 d84dc924 e320decb f69dedf4 0a1a039b 1d971943 2eea2416 3794333f 
+0x200040a0: 48e74492 650d5a3a 788b6fe1 8c088589 9b30905c b0d7a3d9 c67eb756 d152ccfe 
+0x200040c0: e4cfdc26 f84cf1cd 0bc90775 1d1c1248 25c52171 371832c3 533e486a 66bb5e12 
+0x200040e0: 7c6373b9 920a8961 a5879f08 ae30a9dc bd59b4af ca57c3d8 e67edffe f9fbf5a6 
+0x20004100: 04cefe4f 0fa20b4d 299e20f4 439a369c 57174c43 6a9461eb 7e117792 8d398265 
+0x20004120: a2e095e2 b887a95f c35bbf06 d6d8ce2e ea55e3d6 fdd1f97c 0f230450 17cd1378 
+0x20004140: 291f24ca 45453a72 58c25019 6a1465c0 7b677093 910e8410 a6b5978d b189ad34 
+0x20004160: c505bc5c d881d202 ebfee7a9 fd50f27d 05f901a5 174c12f7 3371289e 46ee3e45 
+0xe000ed28: 00000000 00000000 00000000 
+dumped 384 bytes in 0.006535s (57.383 KiB/s)
+running
+shutdown command invoked

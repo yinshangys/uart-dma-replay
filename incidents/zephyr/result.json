@@ -1,0 +1,186 @@
+{
+  "schema": "uart-dma/zephyr-68313/v1",
+  "issue": "https://github.com/zephyrproject-rtos/zephyr/issues/68313",
+  "fix": "https://github.com/zephyrproject-rtos/zephyr/pull/69038",
+  "revisions": {
+    "before": {
+      "commit": "2f04a8c91edc41d25d52a1d0f72c20ebd2c068a1",
+      "uart": "5ad0d7993eb70567875cc8578e933b5fc3d760ac3a74aa92d7aa3cfae550fcd5"
+    },
+    "after": {
+      "commit": "4affeaab2098270522303da2f52f32836503e8ba",
+      "uart": "53d0b72ea96a6b16a19eba26eadfffdca17f40764ebb1b9dc72c6eff054f2ff2"
+    }
+  },
+  "common_at_before": {
+    "subsys/shell/backends/shell_uart.c": "5bdcc4e4eaf11c5c1caa32cb26dcf753632761066e2f4682289a4e965177dfe7",
+    "drivers/serial/uart_async_rx.c": "414477ed18e1bcdb4004a70f431cac665cb8960a217d8e2d24caf997aadf35e7",
+    "include/zephyr/drivers/serial/uart_async_rx.h": "d4fdab0aac2e8e04ac6d8f4619a96758a6f67689e18aa05cf402a6cdc58e24aa"
+  },
+  "cases": [
+    {
+      "revision": "before",
+      "schedule": "late",
+      "buffers": 4,
+      "trials": 31626,
+      "missing_tail": 31626,
+      "sweep_sha256": "8931f9c8f2d4be7c7fbadf39d3d1127f9d296c6f92c0c638cc8366695d7e0863",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 32,
+        "stopped": 1,
+        "responses": 1,
+        "denied": 0,
+        "restarts": 0,
+        "enabled": 0,
+        "following": 0
+      }
+    },
+    {
+      "revision": "before",
+      "schedule": "late",
+      "buffers": 8,
+      "trials": 31626,
+      "missing_tail": 31626,
+      "sweep_sha256": "aac5837fd51951ffea3d9f8050f0ffc9d4a76cac9850d2dfef03439b5fa51b87",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 64,
+        "stopped": 1,
+        "responses": 1,
+        "denied": 0,
+        "restarts": 0,
+        "enabled": 0,
+        "following": 0
+      }
+    },
+    {
+      "revision": "before",
+      "schedule": "early",
+      "buffers": 4,
+      "trials": 31626,
+      "missing_tail": 0,
+      "sweep_sha256": "030a06151841e0d4f8c24467c6a0b14c506ac556d0111ba4931b15fa1029d0d5",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 32,
+        "stopped": 0,
+        "responses": 2,
+        "denied": 0,
+        "restarts": 0,
+        "enabled": 1,
+        "following": 7
+      }
+    },
+    {
+      "revision": "before",
+      "schedule": "early",
+      "buffers": 8,
+      "trials": 31626,
+      "missing_tail": 0,
+      "sweep_sha256": "0d12b9f058afbc701d7cd9b06f81c7b6c021527a65a650f011eb2f9f49a7939d",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 64,
+        "stopped": 0,
+        "responses": 2,
+        "denied": 0,
+        "restarts": 0,
+        "enabled": 1,
+        "following": 7
+      }
+    },
+    {
+      "revision": "after",
+      "schedule": "late",
+      "buffers": 4,
+      "trials": 31626,
+      "missing_tail": 0,
+      "sweep_sha256": "83be07a6b40cd58f218967e7aa91d107da348efc289a7dc70020c5ec7f93bdf5",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 32,
+        "stopped": 1,
+        "responses": 2,
+        "denied": 1,
+        "restarts": 1,
+        "enabled": 1,
+        "following": 7
+      }
+    },
+    {
+      "revision": "after",
+      "schedule": "late",
+      "buffers": 8,
+      "trials": 31626,
+      "missing_tail": 0,
+      "sweep_sha256": "c16e604ae445f16337d500eaaf56dcb6f3738abef5529e76914fffdee8c07846",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 64,
+        "stopped": 1,
+        "responses": 2,
+        "denied": 1,
+        "restarts": 1,
+        "enabled": 1,
+        "following": 7
+      }
+    },
+    {
+      "revision": "after",
+      "schedule": "early",
+      "buffers": 4,
+      "trials": 31626,
+      "missing_tail": 0,
+      "sweep_sha256": "030a06151841e0d4f8c24467c6a0b14c506ac556d0111ba4931b15fa1029d0d5",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 32,
+        "stopped": 0,
+        "responses": 2,
+        "denied": 0,
+        "restarts": 0,
+        "enabled": 1,
+        "following": 7
+      }
+    },
+    {
+      "revision": "after",
+      "schedule": "early",
+      "buffers": 8,
+      "trials": 31626,
+      "missing_tail": 0,
+      "sweep_sha256": "0d12b9f058afbc701d7cd9b06f81c7b6c021527a65a650f011eb2f9f49a7939d",
+      "capacity": 8,
+      "tail": 7,
+      "sample": {
+        "first": 64,
+        "stopped": 0,
+        "responses": 2,
+        "denied": 0,
+        "restarts": 0,
+        "enabled": 1,
+        "following": 7
+      }
+    }
+  ],
+  "duplicate": {
+    "before": {
+      "trials": 251,
+      "rejected": 0,
+      "retained": 0
+    },
+    "after": {
+      "trials": 251,
+      "rejected": 251,
+      "retained": 251
+    }
+  }
+}

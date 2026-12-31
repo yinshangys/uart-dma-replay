@@ -1,0 +1,188 @@
+{
+  "target": "STM32C542xx",
+  "command": "zig cc -target thumb-freestanding-eabi -mcpu=cortex_m33 -ffreestanding -O2 -std=c11 -Wall -Werror",
+  "options": "RCC and UART, optional DMA, no debug assertions. Zig libc arm-linux-musl and generic-musl header search for math.h. No linking or board execution.",
+  "compiler": "0.13.0",
+  "inputs": {
+    "current": "d134c52c2129db9244f5f11697c1c3ffaee36d636298e015990baa77a204618d",
+    "rearm": "deb7e0e4328292944e54fa98f341cfcf525e4b3c303bd8c2004e1ba13e633bfe"
+  },
+  "hal_def_sha256": "a87a278e15daf04ea8aaff5387b4af86ca31372cece6e9eb7583cadd53c05348",
+  "configuration_sha256": "569d34d6a34579fb7d44722c83c800dfbd269cbc2347dd4c66a357a20647ba62",
+  "packages": {
+    "hal": [
+      "STMicroelectronics/stm32c5xx-drivers",
+      "f048b294b326c05be9ec46ed3f8e6f5fc0edf138"
+    ],
+    "device": [
+      "STMicroelectronics/stm32c5xx-dfp",
+      "0f46405"
+    ],
+    "cmsis": [
+      "ARM-software/CMSIS_6",
+      "v6.2.0"
+    ]
+  },
+  "builds": [
+    {
+      "source": "current",
+      "process_check": 0,
+      "register_callbacks": 0,
+      "uart_dma": 0,
+      "exec_section_bytes": 16198,
+      "irq_bytes": 1266,
+      "receive_it_bytes": 32,
+      "object_sha256": "3f94606a5e6fa227a8292e3cf431e1f170b68a282a9e19f1b545b7520c9af9d5"
+    },
+    {
+      "source": "current",
+      "process_check": 0,
+      "register_callbacks": 0,
+      "uart_dma": 1,
+      "exec_section_bytes": 22194,
+      "irq_bytes": 1212,
+      "receive_it_bytes": 32,
+      "object_sha256": "2258bb197faf90594d94bc60174bfc7cd87382cc2b6b9594d703415bb25ae336"
+    },
+    {
+      "source": "current",
+      "process_check": 0,
+      "register_callbacks": 1,
+      "uart_dma": 0,
+      "exec_section_bytes": 16454,
+      "irq_bytes": 1224,
+      "receive_it_bytes": 32,
+      "object_sha256": "89a34f7c9dab179b436b53e2f756a7960f2a5abb3b9635fe0a9e0502d050876c"
+    },
+    {
+      "source": "current",
+      "process_check": 0,
+      "register_callbacks": 1,
+      "uart_dma": 1,
+      "exec_section_bytes": 22458,
+      "irq_bytes": 1182,
+      "receive_it_bytes": 32,
+      "object_sha256": "b61e2ab1ca2875d45ef16f3d339721290f6194fc287109ba9f00f631a70afdec"
+    },
+    {
+      "source": "current",
+      "process_check": 1,
+      "register_callbacks": 0,
+      "uart_dma": 0,
+      "exec_section_bytes": 17514,
+      "irq_bytes": 1266,
+      "receive_it_bytes": 120,
+      "object_sha256": "77613baf1ad4f64d95aff1a5c4e43535f7897e8f060e312e7de5011e11b3222e"
+    },
+    {
+      "source": "current",
+      "process_check": 1,
+      "register_callbacks": 0,
+      "uart_dma": 1,
+      "exec_section_bytes": 24382,
+      "irq_bytes": 1212,
+      "receive_it_bytes": 120,
+      "object_sha256": "bf3e08aefe43ad4dc051526da0195ef5187866b212644ee80f271d9956331f15"
+    },
+    {
+      "source": "current",
+      "process_check": 1,
+      "register_callbacks": 1,
+      "uart_dma": 0,
+      "exec_section_bytes": 17770,
+      "irq_bytes": 1224,
+      "receive_it_bytes": 120,
+      "object_sha256": "b6a4301ed1e26b7c86a0073405bbb37a57426843be34a8c5ae3f0bf67cbcc012"
+    },
+    {
+      "source": "current",
+      "process_check": 1,
+      "register_callbacks": 1,
+      "uart_dma": 1,
+      "exec_section_bytes": 24646,
+      "irq_bytes": 1182,
+      "receive_it_bytes": 120,
+      "object_sha256": "e02acdec71b4231dcc5ef229f9c69783faae7f91b87cc7e37321e5700f4732e5"
+    },
+    {
+      "source": "rearm",
+      "process_check": 0,
+      "register_callbacks": 0,
+      "uart_dma": 0,
+      "exec_section_bytes": 16198,
+      "irq_bytes": 1266,
+      "receive_it_bytes": 32,
+      "object_sha256": "88f073ab4a11c96c2129bde5a804068a2d1ed982fc1fb6a3c3f4a11f7b24bf5f"
+    },
+    {
+      "source": "rearm",
+      "process_check": 0,
+      "register_callbacks": 0,
+      "uart_dma": 1,
+      "exec_section_bytes": 22190,
+      "irq_bytes": 1208,
+      "receive_it_bytes": 32,
+      "object_sha256": "24533ca4b3d43b6e90386a79f23c0fb8754df73eb5e9c4ac7d8fd565f1056b1d"
+    },
+    {
+      "source": "rearm",
+      "process_check": 0,
+      "register_callbacks": 1,
+      "uart_dma": 0,
+      "exec_section_bytes": 16454,
+      "irq_bytes": 1224,
+      "receive_it_bytes": 32,
+      "object_sha256": "bd08844af08724d62bbbea9deb86e246bf9c2ee3bffe724f130a80d261492889"
+    },
+    {
+      "source": "rearm",
+      "process_check": 0,
+      "register_callbacks": 1,
+      "uart_dma": 1,
+      "exec_section_bytes": 22458,
+      "irq_bytes": 1182,
+      "receive_it_bytes": 32,
+      "object_sha256": "5cf1711f28658da5d19c32572e267445bf208183848a03a3943f0c848e46108f"
+    },
+    {
+      "source": "rearm",
+      "process_check": 1,
+      "register_callbacks": 0,
+      "uart_dma": 0,
+      "exec_section_bytes": 17514,
+      "irq_bytes": 1266,
+      "receive_it_bytes": 120,
+      "object_sha256": "f84c324919f8fb392d69aaf2b68886dd6e0f3e039b95cfe9ad5e31cd2c3e8f85"
+    },
+    {
+      "source": "rearm",
+      "process_check": 1,
+      "register_callbacks": 0,
+      "uart_dma": 1,
+      "exec_section_bytes": 24378,
+      "irq_bytes": 1208,
+      "receive_it_bytes": 120,
+      "object_sha256": "728bfa62274315ccef4867622e8999b5e20191030f1177f10d8d7bf79d1f56f8"
+    },
+    {
+      "source": "rearm",
+      "process_check": 1,
+      "register_callbacks": 1,
+      "uart_dma": 0,
+      "exec_section_bytes": 17770,
+      "irq_bytes": 1224,
+      "receive_it_bytes": 120,
+      "object_sha256": "5a95c44830adf5686f1cc164094df63d189850203f0e38a4e78f5d903d9cb437"
+    },
+    {
+      "source": "rearm",
+      "process_check": 1,
+      "register_callbacks": 1,
+      "uart_dma": 1,
+      "exec_section_bytes": 24646,
+      "irq_bytes": 1182,
+      "receive_it_bytes": 120,
+      "object_sha256": "10ea4e1de7fc41f1014bce9b6150ac9071c04974b81de9a49d921ded6a41b514"
+    }
+  ]
+}

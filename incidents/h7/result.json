@@ -1,0 +1,524 @@
+{
+  "schema": "uart-dma/h7-120/v1",
+  "issue": "https://github.com/STMicroelectronics/stm32h7xx-hal-driver/issues/120",
+  "revisions": {
+    "base": {
+      "tag": "v1.11.5",
+      "commit": "57ed86b4c358e2333a71fd895b17f1ccdb68739e",
+      "dma": "e1b72f89360c46185e557e9ae3ad9c0b36978130dbf010ac54a089a850a9d2cf",
+      "uart": "24be6acbe1eaad088184086efb3a4ce309e00e90ceeeecbf3e112b8ec23bb429"
+    },
+    "new": {
+      "tag": "v1.11.7",
+      "commit": "65e5c7e40456f4d76d79f972738a16cb3a17762c",
+      "dma": "0866ad377afc04840c4add568150f6511a7c8cae8633e1b4ebbd10cf8597b643",
+      "uart": "2cd40ae61e9d45aba939591dd748c1ae0b1372fb702e4026ef92b3319a9000a2"
+    }
+  },
+  "cases": [
+    {
+      "uart": "new",
+      "dma": "new",
+      "route": "silent",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "68d7910c37d2aec5e0daeaeffe299df10772022328fc9414d4f19da74f0987d0",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 1,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "new",
+      "route": "defer",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "68d7910c37d2aec5e0daeaeffe299df10772022328fc9414d4f19da74f0987d0",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 1,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "new",
+      "route": "preempt",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 2047,
+      "extra_complete": 2047,
+      "sweep_sha256": "fa1d4588626e8cadd4af43e72a966ef10efcdf9c7dcab874887ec3bd795be770",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 1,
+        "nested": 1,
+        "after": 0,
+        "complete": 1,
+        "idle": 1,
+        "size": 2048
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "new",
+      "route": "silent",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "42c6c5df9f01ea33973647304edbf30e9a1447d0c6459eea690a0e710cd92788",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 1,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "new",
+      "route": "defer",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "42c6c5df9f01ea33973647304edbf30e9a1447d0c6459eea690a0e710cd92788",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 1,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "new",
+      "route": "preempt",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 99,
+      "extra_complete": 99,
+      "sweep_sha256": "ea71e0d6a252d78bb72fcf56c88bf9ba7bad9fecb41f1756cd1632537725eede",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 1,
+        "nested": 1,
+        "after": 0,
+        "complete": 1,
+        "idle": 1,
+        "size": 100
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "base",
+      "route": "silent",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "5e1454acc763dff5c062adf06034da5a7fbb6da106f95cf30df49cd944374d23",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 0,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "base",
+      "route": "defer",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "5e1454acc763dff5c062adf06034da5a7fbb6da106f95cf30df49cd944374d23",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 0,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "base",
+      "route": "preempt",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "5e1454acc763dff5c062adf06034da5a7fbb6da106f95cf30df49cd944374d23",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 0,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "base",
+      "route": "silent",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "bef20dc1adb3f823fe6dd2af9517f6bc6a6915c5173bde3ec0ab5057b72f7a4f",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 0,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "base",
+      "route": "defer",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "bef20dc1adb3f823fe6dd2af9517f6bc6a6915c5173bde3ec0ab5057b72f7a4f",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 0,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "base",
+      "route": "preempt",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "bef20dc1adb3f823fe6dd2af9517f6bc6a6915c5173bde3ec0ab5057b72f7a4f",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 0,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "base",
+      "route": "silent",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "5e1454acc763dff5c062adf06034da5a7fbb6da106f95cf30df49cd944374d23",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 0,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "base",
+      "route": "defer",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "5e1454acc763dff5c062adf06034da5a7fbb6da106f95cf30df49cd944374d23",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 0,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "base",
+      "route": "preempt",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "5e1454acc763dff5c062adf06034da5a7fbb6da106f95cf30df49cd944374d23",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 0,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "base",
+      "route": "silent",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "bef20dc1adb3f823fe6dd2af9517f6bc6a6915c5173bde3ec0ab5057b72f7a4f",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 0,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "base",
+      "route": "defer",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "bef20dc1adb3f823fe6dd2af9517f6bc6a6915c5173bde3ec0ab5057b72f7a4f",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 0,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "new",
+      "dma": "base",
+      "route": "preempt",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "bef20dc1adb3f823fe6dd2af9517f6bc6a6915c5173bde3ec0ab5057b72f7a4f",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 0,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "new",
+      "route": "silent",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "68d7910c37d2aec5e0daeaeffe299df10772022328fc9414d4f19da74f0987d0",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 1,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "new",
+      "route": "defer",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "68d7910c37d2aec5e0daeaeffe299df10772022328fc9414d4f19da74f0987d0",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 1,
+        "nested": 0,
+        "after": 1548,
+        "complete": 0,
+        "idle": 1,
+        "size": 500
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "new",
+      "route": "preempt",
+      "capacity": 2048,
+      "trials": 2047,
+      "wrong_size": 2047,
+      "extra_complete": 2047,
+      "sweep_sha256": "fa1d4588626e8cadd4af43e72a966ef10efcdf9c7dcab874887ec3bd795be770",
+      "arrived": 500,
+      "sample": {
+        "stops": 1,
+        "before": 1548,
+        "enabled": 1,
+        "nested": 1,
+        "after": 0,
+        "complete": 1,
+        "idle": 1,
+        "size": 2048
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "new",
+      "route": "silent",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "42c6c5df9f01ea33973647304edbf30e9a1447d0c6459eea690a0e710cd92788",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 1,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "new",
+      "route": "defer",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 0,
+      "extra_complete": 0,
+      "sweep_sha256": "42c6c5df9f01ea33973647304edbf30e9a1447d0c6459eea690a0e710cd92788",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 1,
+        "nested": 0,
+        "after": 76,
+        "complete": 0,
+        "idle": 1,
+        "size": 24
+      }
+    },
+    {
+      "uart": "base",
+      "dma": "new",
+      "route": "preempt",
+      "capacity": 100,
+      "trials": 99,
+      "wrong_size": 99,
+      "extra_complete": 99,
+      "sweep_sha256": "ea71e0d6a252d78bb72fcf56c88bf9ba7bad9fecb41f1756cd1632537725eede",
+      "arrived": 24,
+      "sample": {
+        "stops": 1,
+        "before": 76,
+        "enabled": 1,
+        "nested": 1,
+        "after": 0,
+        "complete": 1,
+        "idle": 1,
+        "size": 100
+      }
+    }
+  ]
+}

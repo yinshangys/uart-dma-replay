@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UART DMA Replay · 中断顺序对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152f44;background:#f4f7fa;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+:root{--mid:#546b7f;--line:#dae3ea;--ok:#00786c;--bad:#b6451e;--code:"Cascadia Mono",Consolas,monospace}
+h1,h2,p{margin:0}h1{font-size:18px;letter-spacing:-.4px}h2{font-size:17px}header{background:#112b40;color:#fff}
+.wrap{width:min(1180px,94%);margin:auto}.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+header .wrap{height:60px}header small{color:#add0dc;font-size:13px}header svg{width:30px}
+button,select{font:inherit;background:#fff;border:1px solid #c9d6e0;border-radius:6px;padding:7px 12px;cursor:pointer;color:inherit}
+button:hover,select:hover{border-color:var(--ok)}button:focus-visible,select:focus-visible{outline:3px solid #42ab98}
+#settings{padding:18px 0}label,.meta{color:var(--mid);font-size:13px}select{font-weight:600}.group{display:inline-flex}
+.group button{border-radius:0;padding:7px 13px}.group button:first-child{border-radius:6px 0 0 6px}.group button:last-child{border-radius:0 6px 6px 0;border-left:none}
+.group button[aria-pressed=true]{background:#dff3ee;color:#00665a;box-shadow:inset 0 0 0 1px #38a391}
+#context{font-size:14px;margin-top:8px;color:var(--mid)}
+section{border:1px solid var(--line);background:white;border-radius:10px;overflow:hidden}
+.table{overflow-x:auto}.grid{display:grid;grid-template-columns:1.25fr 1.35fr 2.4fr 96px 96px;align-items:center;min-width:755px;gap:12px;padding:10px 18px}
+.head{font-size:12px;color:var(--mid);background:#eaf0f5}.run{width:100%;border:none;border-top:1px solid var(--line);border-radius:0;text-align:left;padding-top:14px;padding-bottom:14px}
+.run[aria-pressed=true]{box-shadow:inset 4px 0 var(--ok);background:#f2faf9}
+.run:focus-visible{outline-offset:-3px}.run:hover{background:#f5f8fb;border-color:var(--line)}
+.mono,.order,.num{font-family:var(--code);font-size:14px}.num{font-size:19px;font-weight:600}.order{white-space:nowrap}
+.rail{display:flex;height:16px;background:#e8edf2;border-radius:3px;overflow:hidden;gap:0}.rail i{background:#188e80;border-right:1px solid #fff6}
+.rail i.warn{background:repeating-linear-gradient(125deg,#cb5324 0,#cb5324 5px,#e47648 5px,#e47648 8px)}
+.good{color:var(--ok)}.warn{color:var(--bad)}.legend{font-size:12px;color:var(--mid);padding:9px 18px;border-top:1px solid var(--line)}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:#188e80}.legend span:last-child:before{background:#d85c2f}
+#detail{margin-top:14px;padding:15px 18px 17px}#summary{margin:8px 0;font-size:15px}
+#download{font-size:13px;padding:5px 10px}#strip{display:flex;align-items:start;gap:6px;flex-wrap:wrap;margin:14px 0 12px}
+.call{display:flex;flex-direction:column;padding:7px 13px;border-left:3px solid #198676;background:#eef7f5;min-width:140px;flex:1 1 auto}
+.call b{font:600 14px var(--code)}.call span{font-size:13px}.call.extra{border-color:#c5582c;background:#fdf0e9}
+.tiles{display:flex;gap:7px;align-items:flex-start}.tiles>span{color:var(--mid);white-space:nowrap;font-size:12px;line-height:25px}
+#bytes{display:flex;flex-wrap:wrap;gap:3px}#bytes span{font:13px/25px var(--code);min-width:25px;text-align:center;background:#e5f3f0;border-radius:3px;color:#07594f}
+#bytes span.extra{color:#9c3412;background:#ffded0}#bytes span.start{outline:2px solid #cf5120;outline-offset:-1px}
+footer{color:var(--mid);font-size:12.5px;margin:14px 0 22px}#statistics{font-weight:600;margin-bottom:4px}
+@media(max-width:790px){.grid{min-width:0;grid-template-columns:1.4fr 1fr 62px 58px;font-size:12px;padding:10px 9px;gap:7px}.run span:nth-child(3),.head span:nth-child(3){display:none}.num{font-size:15px}.order{font-size:12px}.group button,select{font-size:13px}header small{display:none}#settings{padding:12px 0}.call{min-width:120px}#detail{padding:12px}.legend{font-size:11px;gap:6px;padding:7px 10px}#summary{font-size:14px}h2{font-size:15px}}
+@media(max-width:450px){.grid{grid-template-columns:1.1fr 1.2fr 44px 46px;gap:4px}.order{font-size:11px}.run span:first-child{font-size:11px}.wrap{width:96%}.tiles{flex-direction:column}.order{white-space:normal}.call{min-width:132px}}
+</style>
+</head>
+<body>
+<header><div class="wrap flex spread"><div class="flex"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#157c75"/><path d="M4 21H10V10H16V21H22V10H28" fill="none" stroke="#d4fff4" stroke-width="2.4"/></svg><h1>UART DMA Replay</h1><small>中断顺序对照</small></div><small>v0.7　/　STM32 主机回放</small></div></header>
+<main class="wrap">
+<div id="settings">
+<div class="flex spread"><div class="flex"><label for="port">接收实现</label><select id="port"><option value="cube">STM32CubeF4 · F446RE</option><option value="g071">Karl Yamashita · G071RB</option><option value="majerle">MaJerle · F4 LL</option></select></div>
+<div class="flex"><label>起始状态</label><div class="group"><button id="cold">首圈</button><button id="warm">已写满一圈</button></div></div></div>
+<p id="context"></p></div>
+<section>
+<div class="table">
+<div class="grid head"><span>选择回放条件</span><span>最后两次回调</span><span>应用收到的字节</span><span>交付</span><span>多出</span></div>
+<div id="rows"></div>
+</div>
+<div class="flex spread legend"><div class="flex"><span>与发送一致</span><span>额外交付</span></div>假设两路中断均已挂起，最后两次回调之间没有新字节。</div>
+</section>
+<section id="detail">
+<div class="flex spread"><h2 id="headline"></h2><button id="download">导出 JSON ↓</button></div>
+<p id="summary" aria-live="polite"></p>
+<div id="strip"></div>
+<div class="tiles"><span>交付顺序 · HEX</span><div id="bytes"></div></div>
+</section>
+<footer><div id="statistics"></div>HT 表示半满，TC 表示全满，IDLE 表示线路空闲。第二行假设改变处理顺序。第三行使用模拟 DMA 实时计数做对照。点击任一行查看逐次交付，导出的记录可在项目内的 viewer.html 中打开。</footer>
+</main>
+<script>
+"use strict";
+const data=/* RECORDS */{"cube-0-paired":{"schema":"uart-dma/v1","name":"cube · DMA 先处理 · F4","ring":20,"tx":"135ca5ee3780c9125ba4ed","events":[{"at":11,"irq":"HT","pos":10,"out":"135ca5ee3780c9125ba4"},{"at":11,"irq":"IDLE","pos":11,"out":"ed"}],"source":"DMA 先处理 · F4","adapter":"cube","bursts":[11],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":11},"port_policy":"paired"},"cube-0-idle-first":{"schema":"uart-dma/v1","name":"cube · 假设 IDLE 先处理 · F4","ring":20,"tx":"135ca5ee3780c9125ba4ed","events":[{"at":11,"irq":"IDLE","pos":11,"out":"135ca5ee3780c9125ba4ed"},{"at":11,"irq":"HT","pos":10,"out":"000000000000000000135ca5ee3780c9125ba4"}],"source":"假设 IDLE 先处理 · F4","adapter":"cube","bursts":[11],"delay":0,"ht_delay":1,"result":{"kind":"extra","offset":11,"received":30},"port_policy":"idle-first"},"cube-0-live-counter":{"schema":"uart-dma/v1","name":"cube · IDLE 优先 · 按实时计数取位置 · F4","ring":20,"tx":"135ca5ee3780c9125ba4ed","events":[{"at":11,"irq":"IDLE","pos":11,"out":"135ca5ee3780c9125ba4ed"},{"at":11,"irq":"HT","pos":11,"out":""}],"source":"IDLE 优先 · 按实时计数取位置 · F4","adapter":"cube","bursts":[11],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":11},"port_policy":"live-counter"},"cube-1-paired":{"schema":"uart-dma/v1","name":"cube · DMA 先处理 · F4","ring":20,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357e155ea7f03982cb145da6ef","events":[{"at":11,"irq":"HT","pos":10,"out":"135ca5ee3780c9125ba4"},{"at":20,"irq":"TC","pos":20,"out":"ed367fc8115aa3ec357e"},{"at":31,"irq":"HT","pos":10,"out":"155ea7f03982cb145da6"},{"at":31,"irq":"IDLE","pos":11,"out":"ef"}],"source":"DMA 先处理 · F4","adapter":"cube","bursts":[31],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":31},"port_policy":"paired"},"cube-1-idle-first":{"schema":"uart-dma/v1","name":"cube · 假设 IDLE 先处理 · F4","ring":20,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357e155ea7f03982cb145da6ef","events":[{"at":11,"irq":"HT","pos":10,"out":"135ca5ee3780c9125ba4"},{"at":20,"irq":"TC","pos":20,"out":"ed367fc8115aa3ec357e"},{"at":31,"irq":"IDLE","pos":11,"out":"155ea7f03982cb145da6ef"},{"at":31,"irq":"HT","pos":10,"out":"367fc8115aa3ec357e155ea7f03982cb145da6"}],"source":"假设 IDLE 先处理 · F4","adapter":"cube","bursts":[31],"delay":0,"ht_delay":1,"result":{"kind":"extra","offset":31,"received":50},"port_policy":"idle-first"},"cube-1-live-counter":{"schema":"uart-dma/v1","name":"cube · IDLE 优先 · 按实时计数取位置 · F4","ring":20,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357e155ea7f03982cb145da6ef","events":[{"at":11,"irq":"HT","pos":11,"out":"135ca5ee3780c9125ba4ed"},{"at":20,"irq":"TC","pos":20,"out":"367fc8115aa3ec357e"},{"at":31,"irq":"IDLE","pos":11,"out":"155ea7f03982cb145da6ef"},{"at":31,"irq":"HT","pos":11,"out":""}],"source":"IDLE 优先 · 按实时计数取位置 · F4","adapter":"cube","bursts":[31],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":31},"port_policy":"live-counter"},"majerle-0-paired":{"schema":"uart-dma/v1","name":"majerle · DMA 先处理 · LL","ring":64,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33","events":[{"at":33,"irq":"HT","pos":33,"out":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"},{"at":33,"irq":"IDLE","pos":33,"out":""}],"source":"DMA 先处理 · LL","adapter":"majerle","bursts":[33],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":33},"port_policy":"paired"},"majerle-0-idle-first":{"schema":"uart-dma/v1","name":"majerle · 假设 IDLE 先处理 · LL","ring":64,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33","events":[{"at":33,"irq":"IDLE","pos":33,"out":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"},{"at":33,"irq":"HT","pos":33,"out":""}],"source":"假设 IDLE 先处理 · LL","adapter":"majerle","bursts":[33],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":33},"port_policy":"idle-first"},"majerle-0-live-counter":{"schema":"uart-dma/v1","name":"majerle · IDLE 优先 · 按实时计数取位置 · LL","ring":64,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33","events":[{"at":33,"irq":"IDLE","pos":33,"out":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"},{"at":33,"irq":"HT","pos":33,"out":""}],"source":"IDLE 优先 · 按实时计数取位置 · LL","adapter":"majerle","bursts":[33],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":33},"port_policy":"live-counter"},"majerle-1-paired":{"schema":"uart-dma/v1","name":"majerle · DMA 先处理 · LL","ring":64,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35","events":[{"at":33,"irq":"HT","pos":33,"out":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"},{"at":64,"irq":"TC","pos":64,"out":"7cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"},{"at":97,"irq":"HT","pos":33,"out":"155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35"},{"at":97,"irq":"IDLE","pos":33,"out":""}],"source":"DMA 先处理 · LL","adapter":"majerle","bursts":[97],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":97},"port_policy":"paired"},"majerle-1-idle-first":{"schema":"uart-dma/v1","name":"majerle · 假设 IDLE 先处理 · LL","ring":64,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35","events":[{"at":33,"irq":"HT","pos":33,"out":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"},{"at":64,"irq":"TC","pos":64,"out":"7cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"},{"at":97,"irq":"IDLE","pos":33,"out":"155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35"},{"at":97,"irq":"HT","pos":33,"out":""}],"source":"假设 IDLE 先处理 · LL","adapter":"majerle","bursts":[97],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":97},"port_policy":"idle-first"},"majerle-1-live-counter":{"schema":"uart-dma/v1","name":"majerle · IDLE 优先 · 按实时计数取位置 · LL","ring":64,"tx":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35","events":[{"at":33,"irq":"HT","pos":33,"out":"135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"},{"at":64,"irq":"TC","pos":64,"out":"7cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"},{"at":97,"irq":"IDLE","pos":33,"out":"155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35"},{"at":97,"irq":"HT","pos":33,"out":""}],"source":"IDLE 优先 · 按实时计数取位置 · LL","adapter":"majerle","bursts":[97],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":97},"port_policy":"live-counter"},"g071-0-paired":{"schema":"uart-dma/v1","name":"g071 · DMA 先处理 · G0","ring":16,"tx":"135ca5ee3780c9125b","events":[{"at":9,"irq":"HT","pos":8,"out":"135ca5ee3780c912"},{"at":9,"irq":"IDLE","pos":9,"out":"5b"}],"source":"DMA 先处理 · G0","adapter":"g071","bursts":[9],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":9},"port_policy":"paired"},"g071-0-idle-first":{"schema":"uart-dma/v1","name":"g071 · 假设 IDLE 先处理 · G0","ring":16,"tx":"135ca5ee3780c9125b","events":[{"at":9,"irq":"IDLE","pos":9,"out":"135ca5ee3780c9125b"},{"at":9,"irq":"HT","pos":8,"out":"00000000000000135ca5ee3780c912"}],"source":"假设 IDLE 先处理 · G0","adapter":"g071","bursts":[9],"delay":0,"ht_delay":1,"result":{"kind":"extra","offset":9,"received":24},"port_policy":"idle-first"},"g071-0-live-counter":{"schema":"uart-dma/v1","name":"g071 · IDLE 优先 · 按实时计数取位置 · G0","ring":16,"tx":"135ca5ee3780c9125b","events":[{"at":9,"irq":"IDLE","pos":9,"out":"135ca5ee3780c9125b"},{"at":9,"irq":"HT","pos":9,"out":""}],"source":"IDLE 优先 · 按实时计数取位置 · G0","adapter":"g071","bursts":[9],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":9},"port_policy":"live-counter"},"g071-1-paired":{"schema":"uart-dma/v1","name":"g071 · DMA 先处理 · G0","ring":16,"tx":"135ca5ee3780c9125ba4ed367fc8115a155ea7f03982cb145d","events":[{"at":9,"irq":"HT","pos":8,"out":"135ca5ee3780c912"},{"at":16,"irq":"TC","pos":16,"out":"5ba4ed367fc8115a"},{"at":25,"irq":"HT","pos":8,"out":"155ea7f03982cb14"},{"at":25,"irq":"IDLE","pos":9,"out":"5d"}],"source":"DMA 先处理 · G0","adapter":"g071","bursts":[25],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":25},"port_policy":"paired"},"g071-1-idle-first":{"schema":"uart-dma/v1","name":"g071 · 假设 IDLE 先处理 · G0","ring":16,"tx":"135ca5ee3780c9125ba4ed367fc8115a155ea7f03982cb145d","events":[{"at":9,"irq":"HT","pos":8,"out":"135ca5ee3780c912"},{"at":16,"irq":"TC","pos":16,"out":"5ba4ed367fc8115a"},{"at":25,"irq":"IDLE","pos":9,"out":"155ea7f03982cb145d"},{"at":25,"irq":"HT","pos":8,"out":"a4ed367fc8115a155ea7f03982cb14"}],"source":"假设 IDLE 先处理 · G0","adapter":"g071","bursts":[25],"delay":0,"ht_delay":1,"result":{"kind":"extra","offset":25,"received":40},"port_policy":"idle-first"},"g071-1-live-counter":{"schema":"uart-dma/v1","name":"g071 · IDLE 优先 · 按实时计数取位置 · G0","ring":16,"tx":"135ca5ee3780c9125ba4ed367fc8115a155ea7f03982cb145d","events":[{"at":9,"irq":"HT","pos":9,"out":"135ca5ee3780c9125b"},{"at":16,"irq":"TC","pos":16,"out":"a4ed367fc8115a"},{"at":25,"irq":"IDLE","pos":9,"out":"155ea7f03982cb145d"},{"at":25,"irq":"HT","pos":9,"out":""}],"source":"IDLE 优先 · 按实时计数取位置 · G0","adapter":"g071","bursts":[25],"delay":0,"ht_delay":1,"result":{"kind":"pass","offset":null,"received":25},"port_policy":"live-counter"}}/* END-RECORDS */;
+const stats=/* COUNTS */{"cube":{"ring":20,"version":"fedbbfd96972b1d6d6a59dc96e3c23ebb4ae2c06","primary":{"paired":{"total":794,"failed":0,"offset_disagrees":547,"first":null},"before":{"total":794,"failed":96,"offset_disagrees":237,"first":{"sent":30,"bursts":[30],"tc":0,"ht":0,"kind":"short","offset":10,"received":10}},"after":{"total":794,"failed":0,"offset_disagrees":0,"first":null}},"split":{"total":7020,"failed":0,"offset_disagrees":5470,"first":null},"pending":{"paired":{"total":15,"failed":0,"offset_disagrees":10,"first":null},"idle-first":{"total":15,"failed":10,"offset_disagrees":10,"first":{"sent":11,"bursts":[11],"tc":0,"ht":1,"kind":"extra","offset":11,"received":30}},"live-counter":{"total":15,"failed":0,"offset_disagrees":0,"first":null}},"unique_paired":6070},"majerle":{"ring":64,"version":"c242589d766eada3ad1d795630f2b1c2482a2af8","primary":{"paired":{"total":1981,"failed":0,"offset_disagrees":0,"first":null}},"split":{"total":73152,"failed":0,"offset_disagrees":0,"first":null},"pending":{"paired":{"total":15,"failed":0,"offset_disagrees":0,"first":null},"idle-first":{"total":15,"failed":0,"offset_disagrees":0,"first":null},"live-counter":{"total":15,"failed":0,"offset_disagrees":0,"first":null}},"unique_paired":60409},"g071":{"ring":16,"version":"2f8911bb90cf7a3647a579f52e17b5c887ce43b9","primary":{"paired":{"total":681,"failed":0,"offset_disagrees":477,"first":null},"before":{"total":681,"failed":85,"offset_disagrees":222,"first":{"sent":24,"bursts":[24],"tc":0,"ht":0,"kind":"short","offset":8,"received":8}},"after":{"total":681,"failed":0,"offset_disagrees":0,"first":null}},"split":{"total":4464,"failed":0,"offset_disagrees":3464,"first":null},"pending":{"paired":{"total":15,"failed":0,"offset_disagrees":10,"first":null},"idle-first":{"total":15,"failed":10,"offset_disagrees":10,"first":{"sent":9,"bursts":[9],"tc":0,"ht":1,"kind":"extra","offset":9,"received":24}},"live-counter":{"total":15,"failed":0,"offset_disagrees":0,"first":null}},"unique_paired":3956}}/* END-COUNTS */;
+const $=id=>document.getElementById(id);
+const put=(tag,s,cls="")=>{const e=document.createElement(tag);e.textContent=s;e.className=cls;return e};
+const orders=["paired","idle-first","live-counter"],labels=["DMA 先处理","IDLE 先处理","IDLE 先 · 实时计数"];
+let lap=0,active=1,record;
+function draw(){
+ const port=$("port").value,ll=port==="majerle",runs=orders.map(o=>data[port+"-"+lap+"-"+o]);
+ const n=runs[0].ring,tx=runs[0].tx.length/2,h=n/2;
+ const max=Math.max(...runs.map(r=>r.result.received));
+ $("cold").setAttribute("aria-pressed",!lap);$("warm").setAttribute("aria-pressed",!!lap);
+ $("context").textContent="缓冲区 "+n+" B　·　连续发送 "+tx+" B　·　半满后又写入 1 B，随后线路空闲。";
+ $("rows").replaceChildren();
+ runs.forEach((r,i)=>{
+  const b=put("button","","grid run");b.setAttribute("aria-pressed",active===i);
+  const count=r.result.received,extra=count-tx;
+  const rail=put("span","","rail");
+  rail.setAttribute("aria-label","有 "+extra+" 个额外字节");
+  for(const [num,cls] of [[tx,""],[extra,"warn"]]){
+   if(num){const part=put("i","",cls);part.style.width=100*num/max+"%";rail.append(part)}
+  }
+  b.append(put("span",labels[i]), put("span",r.events.slice(-2).map(e=>e.irq).join(" → "),"order"),rail,
+     put("span",count+" B","num"),put("span",extra?"+"+extra:"0","num "+(extra?"warn":"good")));
+  b.onclick=()=>{active=i;draw();$("rows").children[i].focus({preventScroll:true})};
+  $("rows").append(b)
+ });
+ record=runs[active];
+ const extra=record.result.received-tx;
+ $("headline").textContent=labels[active]+"　·　"+(extra?"多交付 "+extra+" 字节":"逐字节一致");
+ $("headline").className=extra?"warn":"good";
+ if(ll)$("summary").textContent="MaJerle 的接收函数在两次回调中均读取 DMA 剩余计数。位置都是 "+(h+1)+"，第二次没有交付新字节。";
+ else if(extra)$("summary").textContent="IDLE 已读到位置 "+(h+1)+"，随后 HT 仍上报 "+h+"。接收器按回绕处理，又交付 "+(h-1)+(lap?" 个上一圈的字节":" 个尚未写入的槽位值")+"和本圈开头的 "+h+" 个字节。";
+ else if(active===0)$("summary").textContent="HT 先报告半满位置 "+h+"，IDLE 再报告 "+(h+1)+"，最后 1 字节由 IDLE 补交。";
+ else $("summary").textContent="假设两次回调都读取当前 DMA 计数，位置均为 "+(h+1)+"。第二次不再交付数据。";
+ $("strip").replaceChildren();$("bytes").replaceChildren();
+ let idx=0;
+ for(const e of record.events){
+  const a=put("div","",idx>=tx&&e.out?"call extra":"call");
+  a.append(put("b",e.irq+"  ("+e.pos+")"),put("span","已写 "+e.at+" B　交付 "+e.out.length/2+" B"));
+  $("strip").append(a);
+  for(const s of e.out.match(/../g)||[]){
+    const tile=put("span",s.toUpperCase(),idx<tx?"":idx===tx?"extra start":"extra");
+    tile.title="交付偏移 "+idx;$("bytes").append(tile);idx++
+  }
+ }
+ const st=stats[port],p=st.primary.paired;
+ $("statistics").textContent="原顺序通过 "+(p.total+st.split.total).toLocaleString("en-US")+" 次测试。改变顺序后，15 组对照中 "+st.pending["idle-first"].failed+" 组出现差异。"
+}
+$("port").onchange=draw;$("cold").onclick=()=>{lap=0;draw()};$("warm").onclick=()=>{lap=1;draw()};
+$("download").onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:"application/json"}));
+ const a=put("a","");a.href=url;a.download=record.adapter+"-"+lap+"-"+record.port_policy+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+draw();
+</script></body></html>

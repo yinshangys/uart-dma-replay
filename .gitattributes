@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.bin binary
+*.elf binary
+# OpenOCD prints spaces after each mdw line. The archived bytes are hashed.
+bench/rtos/**/*.log -text whitespace=-trailing-space
+bench/f103/data/**/*.log -text whitespace=-trailing-space
+bench/f103/stream/data/**/*.log -text whitespace=-trailing-space
+bench/f103/external/data/**/*.log -text whitespace=-trailing-space
+bench/f103/external/edges/**/*.log -text whitespace=-trailing-space
+bench/f103/idle/data/**/*.log -text whitespace=-trailing-space
+bench/f103/endurance/data/**/*.log -text whitespace=-trailing-space
+bench/f103/idle/data/**/host.json -text whitespace=cr-at-eol
+bench/f103/endurance/data/**/host.json -text whitespace=cr-at-eol
+bench/f103/cube/data/**/*.log -text whitespace=-trailing-space
+bench/f103/cube/data/**/host.json -text whitespace=cr-at-eol
+# Preserve the unmodified Windows sender receipts, including CRLF.
+bench/f103/external/**/host.json -text whitespace=cr-at-eol

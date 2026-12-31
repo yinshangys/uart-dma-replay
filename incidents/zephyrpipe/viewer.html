@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关掉串口之后 · UART DMA Replay</title>
+<style>
+:root{--ink:#112f3a;--deep:#0c3541;--teal:#006d63;--fine:#cbdcdb;--muted:#4c6670;--warm:#a64009;--bg:#f2f6f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+header{border-bottom:1px solid var(--fine);background:white}header>div,main{max-width:1110px;margin:auto;padding:0 22px}header>div,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{min-height:62px;padding-block:9px}b,strong,h1,h2,h3{line-height:1.35}a{color:var(--teal);font-size:14px}
+.logo{font:700 16px ui-monospace,Consolas,monospace;display:flex;align-items:center;gap:10px}svg{color:var(--teal)}
+small{font-size:13px;color:var(--muted)}h1{font-size:clamp(27px,4.2vw,44px);letter-spacing:-.025em;margin:7px 0}
+h2{font-size:21px;margin:0 0 8px}h3{margin:0 0 12px;font-size:16px}p{margin:5px 0 12px}main{padding-top:27px;padding-bottom:32px}
+.kicker{font-size:14px;color:var(--teal);font-weight:700;letter-spacing:.07em}nav,.toggle{display:flex;gap:6px;flex-wrap:wrap}
+nav{margin:20px 0 15px}button,select{font:inherit;font-size:15px;border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--ink);background:white;border:1px solid var(--fine)}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e38740;outline-offset:3px}
+.box{border:1px solid var(--fine);background:white;padding:20px;border-radius:14px}.cols{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:14px;margin-bottom:14px}
+.sub{font-size:14px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--teal);margin:14px 0;cursor:pointer}
+output,.num,code{font:700 16px/1.5 ui-monospace,Consolas,monospace}output{font-size:24px;color:var(--teal)}.big{background:var(--deep);color:white;border-color:var(--deep)}.big h2{color:#85ead2}
+#pool{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:15px 0}.block{border:1px solid #679097;border-radius:6px;min-height:56px;display:grid;place-items:center;text-align:center;padding:6px;position:relative;isolation:isolate;overflow:hidden}
+.block i{position:absolute;inset:0 auto 0 0;background:#25665f;z-index:-1}.block span{font:600 15px Consolas,monospace}.block small{color:#dfedeb}
+#hint{font-size:15px;color:#d4ece9;margin:0;overflow-wrap:anywhere}#explain{font-size:15px;max-width:92ch}
+#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.test{border-top:4px solid var(--teal);padding:16px}.warn{border-top-color:#c45a18}.good{color:var(--teal)}.bad{color:var(--warm)}
+dl{margin:0}dl div{display:flex;gap:8px;align-items:baseline;justify-content:space-between;padding:6px 0;border-top:1px solid #e1ebea}dt,dd{margin:0;font-size:14px}dt{color:var(--muted)}dd{font-weight:650;text-align:right}
+.word{font:700 20px/1.45 Consolas,monospace;overflow-wrap:anywhere;margin:0 0 12px}
+#jump{margin:0 0 12px}.toggle button{padding:5px 10px;font-size:14px}#note{margin:18px 0 2px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #d7e4e1;padding:6px}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--fine);margin-top:20px;padding-top:12px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:760px){.cols,#compare{grid-template-columns:minmax(0,1fr)}header>div,main{padding-inline:14px}.box{padding:15px}header>div{gap:6px}.block{padding:3px}#pool{gap:5px}nav button{padding:7px 9px;font-size:14px}.big h2{font-size:19px}.word{font-size:18px}.logo{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><svg viewBox="0 0 40 22" width="37" height="22" aria-hidden="true"><path d="M1 19H8V3H16V19H24V3H32V19H39" fill="none" stroke="currentColor" stroke-width="3"/></svg> UART DMA Replay <small>v2.9</small></div><a href="https://github.com/zephyrproject-rtos/zephyr/issues/121235" target="_blank" rel="noopener noreferrer">原帖第 7 节 ↗</a></div></header>
+<main>
+<div class="kicker">ZEPHYR　/　硬件流控串口　·　主机实验</div>
+<h1>重新打开成功，串口就能收数据吗？</h1>
+<p class="sub">在同一个 Modem Pipe 上反复收发。改变关闭前读走的字节数，比较三个版本的接收状态、返回值和缓冲区引用。</p>
+<nav id="tabs" aria-label="选择实验">
+<button data-mode="0" aria-pressed="true">写满后关闭</button>
+<button data-mode="1" aria-pressed="false">读到一半时关闭</button>
+<button data-mode="2" aria-pressed="false">恢复接收时关闭</button>
+<button data-mode="3" aria-pressed="false">连续重开</button>
+<button data-mode="4" aria-pressed="false">停收事件迟到</button>
+</nav>
+<div class="cols"><section class="box">
+<div class="bar"><label for="take" id="prompt">关闭前已读</label><output id="value" for="take"></output></div>
+<input type="range" min="0" max="48" value="11" id="take" step="1">
+<div id="jump" class="toggle"></div><div id="instructions" class="sub"></div>
+</section>
+<section class="box big" aria-live="polite"><h2 id="heading"></h2><div id="pool"></div><p id="hint"></p></section>
+</div>
+<div class="bar"><h2 id="label">同一组输入，三次回放</h2><small id="meta"></small></div>
+<div id="compare" aria-live="polite"></div>
+<section class="box"><h2>判断依据</h2><p id="explain"></p><div class="table" id="trace"></div></section>
+<details class="box"><summary>完整扫描与实验限制</summary><p class="sub" id="summary"></p><div class="table" id="totals"></div>
+<p class="sub">同一实例 1 至 1,024 轮，每次发 1 至 11 字节。每轮使用不同标记，最后一次读空。表中按序列计数，三类异常可能重叠。原样与直接清队列两组在首次分配失败后停止。</p>
+<p class="sub">固定提交 07b01d9。执行选定的 Zephyr C 路径，串行注入 UART 事件，在指定语句间插入另一个调用。队列、工作调度和外设由主机模拟。未测 RTOS 多核抢占、真实电源切换或线路时序。超时表示模拟等待期间没有收到通知。关闭完成后丢弃上次未读数据是本地选用的约定。</p></details>
+<footer>应用在收到 CLOSED 前应避免直接重开。这里故意在等待未完成时探测一次 open，以便区分返回码和实际接收状态。页面完全离线，点击原帖才会联网。</footer>
+</main>
+<script type="application/json" id="facts">__FACTS__</script>
+<script>
+__CODE__
+</script></body></html>

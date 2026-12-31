@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="518" viewBox="0 0 1040 518" role="img" aria-labelledby="title desc">
+<title id="title">STM32F103C8T6 bench wiring · 实板接线</title>
+<desc id="desc">Logical connections, independent of header locations. ST-Link V2 SWDIO to PA13 and SWCLK to PA14. CH340 3.3 V logic TXD to PA10. All three share ground. Leave CH340 RXD, its supply pins and PA9 open. Power off before wiring and keep the board&#x27;s original single power source.</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+<rect x="0" y="0" width="1040" height="518" rx="0" fill="#f5f9f8"/>
+<rect x="0" y="0" width="1040" height="76" rx="0" fill="#0a2431"/>
+<text x="33" y="49" font-size="29" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0" class="text">F103 bench wiring</text>
+<text x="319" y="48" font-size="22" fill="#71e6bd" font-weight="700" text-anchor="start" letter-spacing="0" class="text">实板接线</text>
+<text x="1005" y="47" font-size="16" fill="#d4e8e8" font-weight="400" text-anchor="end" letter-spacing="0" class="text">Signal names only   /   按信号名接线，图中不表示排针位置</text>
+<rect x="34" y="101" width="300" height="143" rx="8" fill="#e3eeef"/>
+<rect x="34" y="269" width="300" height="143" rx="8" fill="#ddf1ea"/>
+<rect x="706" y="101" width="300" height="311" rx="8" fill="#0a2431"/>
+<text x="55" y="143" font-size="23" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="text">ST-Link V2</text>
+<text x="56" y="180" font-size="18" fill="#476473" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">SWD → SRAM</text>
+<text x="56" y="214" font-size="16" fill="#476473" font-weight="400" text-anchor="start" letter-spacing="0" class="text">程序载入与回读</text>
+<text x="55" y="311" font-size="23" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="text">CH340</text>
+<text x="56" y="348" font-size="18" fill="#007966" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">3.3 V TTL</text>
+<text x="56" y="382" font-size="16" fill="#476473" font-weight="400" text-anchor="start" letter-spacing="0" class="text">只接 TXD 和地线</text>
+<text x="985" y="236" font-size="22" fill="#71e6bd" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">STM32F103C8T6</text>
+<text x="314" y="137" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">SWDIO</text>
+<text x="314" y="179" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">SWCLK</text>
+<text x="314" y="221" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">GND</text>
+<text x="314" y="305" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">GND</text>
+<text x="314" y="347" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">TXD</text>
+<text x="314" y="389" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">RXD  VCC</text>
+<text x="726" y="137" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">PA13</text>
+<text x="985" y="137" font-size="17" fill="#95dbf2" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">SWDIO</text>
+<text x="726" y="179" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">PA14</text>
+<text x="985" y="179" font-size="17" fill="#95dbf2" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">SWCLK</text>
+<text x="726" y="263" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">GND</text>
+<text x="726" y="347" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">PA10</text>
+<text x="985" y="347" font-size="17" fill="#95dbf2" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">USART1 RX</text>
+<text x="726" y="389" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">PA9</text>
+<text x="985" y="389" font-size="17" fill="#95dbf2" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">USART1 TX</text>
+<circle cx="334" cy="130" r="5" fill="#276a89"/>
+<circle cx="706" cy="130" r="5" fill="#276a89"/>
+<path d="M339 130H454 M586 130H696" stroke="#276a89" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700 130l-9 -5v10z" fill="#276a89"/>
+<text x="520" y="136" font-size="17" fill="#276a89" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Data  /  数据</text>
+<path d="M340 130l9 -5v10z" fill="#276a89"/>
+<circle cx="334" cy="172" r="5" fill="#276a89"/>
+<circle cx="706" cy="172" r="5" fill="#276a89"/>
+<path d="M339 172H450 M590 172H696" stroke="#276a89" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700 172l-9 -5v10z" fill="#276a89"/>
+<text x="520" y="178" font-size="17" fill="#276a89" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Clock  /  时钟</text>
+<circle cx="334" cy="340" r="5" fill="#007966"/>
+<circle cx="706" cy="340" r="5" fill="#007966"/>
+<path d="M339 340H409 M631 340H696" stroke="#007966" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700 340l-9 -5v10z" fill="#007966"/>
+<text x="520" y="346" font-size="17" fill="#007966" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">3.3 V logic  /  3.3 V 逻辑</text>
+<path d="M334 214H395V298H334 M395 256H464 M634 256H706" stroke="#476473" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="334" cy="214" r="5" fill="#476473"/>
+<circle cx="334" cy="298" r="5" fill="#476473"/>
+<circle cx="395" cy="256" r="5" fill="#476473"/>
+<circle cx="706" cy="256" r="5" fill="#476473"/>
+<text x="549" y="262" font-size="17" fill="#476473" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Ground  /  共地</text>
+<text x="352" y="388" font-size="23" fill="#a3441d" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">×</text>
+<text x="688" y="388" font-size="23" fill="#a3441d" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">×</text>
+<text x="520" y="388" font-size="17" fill="#a3441d" font-weight="700" text-anchor="middle" letter-spacing="0" class="text">Leave open  /  留空</text>
+<path d="M34 435H1006" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="35" y="466" font-size="18" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="text">Power off before wiring. Keep the board’s existing supply. Leave all CH340 power pins open.</text>
+<text x="35" y="494" font-size="17" fill="#476473" font-weight="400" text-anchor="start" letter-spacing="0" class="text">断电后接线。开发板沿用原有单一供电，CH340 的所有电源引脚均留空。</text>
+</svg>

@@ -1,0 +1,273 @@
+{
+  "schema": "uart-dma/betaflight-15912/v1",
+  "issue": "https://github.com/betaflight/betaflight/issues/15912",
+  "fix": "https://github.com/betaflight/betaflight/pull/15927",
+  "path": "src/main/drivers/serial_uart.c",
+  "start": {
+    "path": "src/platform/STM32/serial_uart_ll.c",
+    "commit": "5fbd06144d75998d9c1a94d5ae8b7afb188c6669",
+    "sha256": "f5120f34b5c3cfe7e5d16856c1fe6f517c54ad3b673144d8ebba2ee0e120bc52"
+  },
+  "revisions": {
+    "before": {
+      "commit": "5fbd06144d75998d9c1a94d5ae8b7afb188c6669",
+      "sha256": "10b4c3c5e5f884800e08209b31a75659c942a03d9d7d972ab6f2e65b36b942d0"
+    },
+    "after": {
+      "commit": "bd42aa4c26f2c515c7cfe45af401194272bf9552",
+      "sha256": "532e977dbd83cba180b773be6516c14d9a68037c40c604dcb2270e6392089c4d"
+    }
+  },
+  "cases": [
+    {
+      "revision": "before",
+      "point": "quiet",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 0,
+      "sweep_sha256": "1412f4d3d0799f9741f7265f8396645d52690c8abb5fe41f0a2d5ed498c59422",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "before",
+      "point": "before",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 0,
+      "sweep_sha256": "e9fa4350f94870da30eda8c182ee30b94dbda1cf17c4145ab6ba3edd3e85e2b2",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "before",
+      "point": "split",
+      "trials": 5462,
+      "wrong": 2550,
+      "false_full": 2550,
+      "retried": 0,
+      "sweep_sha256": "9304feb1cfdc927212d3c89acb1d444ce82e33c47f823a8ba02530a4ded6b209",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 0,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "before",
+      "point": "counter",
+      "trials": 5462,
+      "wrong": 5212,
+      "false_full": 2010,
+      "retried": 0,
+      "sweep_sha256": "bb53a3da0fcf2f28d75ed96970462050a175cddc428fa6a3644397ea7e9e8ade",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1011,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "before",
+      "point": "late",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 0,
+      "sweep_sha256": "e9fa4350f94870da30eda8c182ee30b94dbda1cf17c4145ab6ba3edd3e85e2b2",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "after",
+      "point": "quiet",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 0,
+      "sweep_sha256": "1412f4d3d0799f9741f7265f8396645d52690c8abb5fe41f0a2d5ed498c59422",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "after",
+      "point": "before",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 0,
+      "sweep_sha256": "e9fa4350f94870da30eda8c182ee30b94dbda1cf17c4145ab6ba3edd3e85e2b2",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 1
+    },
+    {
+      "revision": "after",
+      "point": "split",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 5337,
+      "sweep_sha256": "a575e60b277918cf6307f21a0352bfe6a1201e68fd01ec589aee72c22d3be081",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 2
+    },
+    {
+      "revision": "after",
+      "point": "counter",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 5337,
+      "sweep_sha256": "a575e60b277918cf6307f21a0352bfe6a1201e68fd01ec589aee72c22d3be081",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 2
+    },
+    {
+      "revision": "after",
+      "point": "late",
+      "trials": 5462,
+      "wrong": 0,
+      "false_full": 0,
+      "retried": 5337,
+      "sweep_sha256": "a575e60b277918cf6307f21a0352bfe6a1201e68fd01ec589aee72c22d3be081",
+      "sample": {
+        "schema": "uart-dma/tx-space/v1",
+        "capacity": 1024,
+        "reported": 1013,
+        "before": {
+          "head": 8,
+          "tail": 1022,
+          "remaining": 0
+        },
+        "after": {
+          "head": 8,
+          "tail": 0,
+          "remaining": 2
+        }
+      },
+      "reads": 2
+    }
+  ]
+}

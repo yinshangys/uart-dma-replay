@@ -1,0 +1,16 @@
+{
+  "port": "COM6",
+  "backend": "powershell",
+  "baud": 115200,
+  "sha256": "e4c8b3ead8671b39fae1f733fb47830c9b7e9dc246f350e954ff540b1d1f5bd0",
+  "written": 63,
+  "pause_ms": 0,
+  "writes": [
+    [
+      63,
+      7
+    ]
+  ],
+  "host_complete": true,
+  "board_verified": false
+}

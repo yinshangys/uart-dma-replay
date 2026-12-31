@@ -1,0 +1,18 @@
+{
+  "f1hal/stm32f1xx_hal_uart.c": [
+    "Src/stm32f1xx_hal_uart.c",
+    "35824d19100de9285140516ca4535ca26ae7955a6ef3b361ea781955d77a5c47"
+  ],
+  "f1hal/stm32f1xx_hal_dma.c": [
+    "Src/stm32f1xx_hal_dma.c",
+    "9ec6e91366c9b27c64b93c4d31fb4636dbc830b055ec501dc728c34eff6900da"
+  ],
+  "f1hal/stm32f1xx_hal.h": [
+    "Inc/stm32f1xx_hal.h",
+    "cc3851d46bc92478fe355f8b1fedd013deaa70da5e8e4136ce5cbb2536519803"
+  ],
+  "f1rtos/port.c": [
+    "portable/GCC/ARM_CM3/port.c",
+    "aa1a99bb7abe32dc211b7899410f04c21c5c9bcb72c9c47871e292147a8ace5d"
+  ]
+}

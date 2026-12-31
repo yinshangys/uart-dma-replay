@@ -1,0 +1,50 @@
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+0
+adapter speed: 1000 kHz
+Info : STLINK V2J48S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.215936
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : clock speed 950 kHz
+Info : SWD DPIDR 0x1ba01477
+Info : [stm32f1x.cpu] Cortex-M3 r1p1 processor detected
+Info : [stm32f1x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : [stm32f1x.cpu] Examination succeed
+Info : [stm32f1x.cpu] gdb port disabled
+CASE=cursor-clean-1000000-r1
+0xe000ed00: 411fc231 
+0xe0042000: 20036410 
+0x1ffff7e0: 0040 
+[stm32f1x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08001120 msp: 0x20005000
+12008 bytes written at address 0x20000000
+downloaded 12008 bytes in 0.201727s (58.131 KiB/s)
+Warn : not enough working area available(requested 52)
+verified 12008 bytes in 0.186731s (62.799 KiB/s)
+dumped 12008 bytes in 0.186728s (62.800 KiB/s)
+32 bytes written at address 0x20004ee0
+downloaded 32 bytes in 0.001203s (25.977 KiB/s)
+Warn : not enough working area available(requested 52)
+verified 32 bytes in 0.002006s (15.578 KiB/s)
+0x20004ee0: 2331f103 00000005 000f4240 00000100 00000040 00000008 00000001 233eb20f 
+msp (/32): 0x20004ee0
+xpsr (/32): 0x01000000
+0
+STREAM_READY
+[stm32f1x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x20000984 psp: 0x20003b10
+0x20004f00: 50415353 00000000 411fc231 20036410 00000040 03d09000 0038840a 00000002 
+0x20004f20: 2331f103 00000005 000f4240 00000100 00000040 00000008 00000001 233eb20f 
+0x20004f40: 00000004 00000001 00000040 00002014 00000041 000000af 40013804 00000080 
+0x20004f60: 00000080 00000002 00000002 00000001 00000004 00000001 00000000 00000004 
+0x20004f80: 00000100 00000040 00000001 00000000 00000000 00000000 00000000 00000100 
+0x20004fa0: 00000000 00000008 00000000 00000000 00000000 00000000 37872b9d 00000000 
+0x20004fc0: 00000000 00000000 00000007 0000015e 01be4754 01c082a2 00002051 000007cd 
+0x20004fe0: 00007ade 00001f44 000001cb 0909755d 00000000 00000004 000049ae 48414c32 
+0xe000ed28: 00000000 00000000 00000000 
+dumped 256 bytes in 0.004484s (55.754 KiB/s)
+running
+shutdown command invoked

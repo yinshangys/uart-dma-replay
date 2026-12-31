@@ -1,0 +1,302 @@
+{
+  "schema": "uart-dma/zephyr-121235-7/v1",
+  "issue": "https://github.com/zephyrproject-rtos/zephyr/issues/121235",
+  "commit": "07b01d988b3305130c107e677edb4671d2c52e7a",
+  "sources": {
+    "subsys/modem/backends/modem_backend_uart_async_hwfc.c": "a831a836ae9b1f662c14650c4f03289c342a5bce7d887d669b377eeb7601d420",
+    "subsys/modem/modem_pipe.c": "c8acdeba2e048cfc3cf9fcb9b5bc7b31a28f7239bca1c2986a2abca32d961f78",
+    "include/zephyr/modem/pipe.h": "7e24c82ddecc8e022a98f61c8df08ee6b58906daeb6ce174df0f5e70045d68b4",
+    "include/zephyr/modem/backend/uart.h": "ec2a4eeb9d196536ecdd499d79ef449353ef10528aae5264d8dcf7f325a6e3c7"
+  },
+  "scope": "HWFC reopen, serialized, synthetic payload",
+  "examples": {
+    "unread": [
+      3,
+      0,
+      0,
+      4
+    ],
+    "partial": [
+      3,
+      1,
+      0,
+      4
+    ],
+    "consumed": [
+      3,
+      3,
+      0,
+      4
+    ],
+    "shared": [
+      4,
+      1,
+      1,
+      4
+    ],
+    "full": [
+      47,
+      0,
+      0,
+      4
+    ]
+  },
+  "cases": {
+    "upstream": {
+      "trials": 4110,
+      "open_failed": 396,
+      "stale_reads": 3522,
+      "outstanding_after_success": 0,
+      "sweep_sha256": "07bcf1b572e4b210e67d6f69abe1f689f4503fb39a9122159bec1015da19684c",
+      "samples": {
+        "unread": {
+          "queued": 1,
+          "partial": 0,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 6,
+          "output": "OLDNEW"
+        },
+        "partial": {
+          "queued": 0,
+          "partial": 2,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 5,
+          "output": "LDNEW"
+        },
+        "consumed": {
+          "queued": 0,
+          "partial": 0,
+          "held": 0,
+          "refs": 0,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "shared": {
+          "queued": 1,
+          "partial": 1,
+          "held": 1,
+          "refs": 2,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 6,
+          "output": "LDONEW"
+        },
+        "full": {
+          "queued": 4,
+          "partial": 0,
+          "held": 4,
+          "refs": 4,
+          "reopened": 0,
+          "final_held": 4,
+          "final_refs": 4,
+          "length": 0,
+          "output": ""
+        }
+      }
+    },
+    "purge": {
+      "trials": 4110,
+      "open_failed": 396,
+      "stale_reads": 3075,
+      "outstanding_after_success": 2712,
+      "sweep_sha256": "39c6a3553532315618da352f44d22d5e7f9a62b2f23c6bc33a5e424f7dd53676",
+      "samples": {
+        "unread": {
+          "queued": 1,
+          "partial": 0,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 1,
+          "final_refs": 1,
+          "length": 3,
+          "output": "NEW"
+        },
+        "partial": {
+          "queued": 0,
+          "partial": 2,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 5,
+          "output": "LDNEW"
+        },
+        "consumed": {
+          "queued": 0,
+          "partial": 0,
+          "held": 0,
+          "refs": 0,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "shared": {
+          "queued": 1,
+          "partial": 1,
+          "held": 1,
+          "refs": 2,
+          "reopened": 1,
+          "final_held": 1,
+          "final_refs": 1,
+          "length": 4,
+          "output": "LNEW"
+        },
+        "full": {
+          "queued": 4,
+          "partial": 0,
+          "held": 4,
+          "refs": 4,
+          "reopened": 0,
+          "final_held": 4,
+          "final_refs": 4,
+          "length": 0,
+          "output": ""
+        }
+      }
+    },
+    "drain": {
+      "trials": 4110,
+      "open_failed": 0,
+      "stale_reads": 3438,
+      "outstanding_after_success": 0,
+      "sweep_sha256": "fd91f1c8e41dc03d38ca995caf50e1e145ad69ad4f3a0567640217f8e9f24e08",
+      "samples": {
+        "unread": {
+          "queued": 1,
+          "partial": 0,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "partial": {
+          "queued": 0,
+          "partial": 2,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 5,
+          "output": "LDNEW"
+        },
+        "consumed": {
+          "queued": 0,
+          "partial": 0,
+          "held": 0,
+          "refs": 0,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "shared": {
+          "queued": 1,
+          "partial": 1,
+          "held": 1,
+          "refs": 2,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 4,
+          "output": "LNEW"
+        },
+        "full": {
+          "queued": 4,
+          "partial": 0,
+          "held": 4,
+          "refs": 4,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        }
+      }
+    },
+    "candidate": {
+      "trials": 4110,
+      "open_failed": 0,
+      "stale_reads": 0,
+      "outstanding_after_success": 0,
+      "sweep_sha256": "9e20b55a3ba3692f88a4458f0fc1b624932029b721afb20c40280c83dd311f46",
+      "samples": {
+        "unread": {
+          "queued": 1,
+          "partial": 0,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "partial": {
+          "queued": 0,
+          "partial": 2,
+          "held": 1,
+          "refs": 1,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "consumed": {
+          "queued": 0,
+          "partial": 0,
+          "held": 0,
+          "refs": 0,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "shared": {
+          "queued": 1,
+          "partial": 1,
+          "held": 1,
+          "refs": 2,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        },
+        "full": {
+          "queued": 4,
+          "partial": 0,
+          "held": 4,
+          "refs": 4,
+          "reopened": 1,
+          "final_held": 0,
+          "final_refs": 0,
+          "length": 3,
+          "output": "NEW"
+        }
+      }
+    }
+  }
+}

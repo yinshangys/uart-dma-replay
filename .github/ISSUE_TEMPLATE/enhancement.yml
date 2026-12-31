@@ -1,0 +1,22 @@
+name: "Improvement · 改进建议"
+description: "Propose an experiment, receiver change or usability improvement."
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: "Use case · 使用场景"
+      description: "What are you trying to measure, diagnose or integrate? 当前哪一步遇到了困难？"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed change · 具体建议"
+      description: "Include the target or data format when relevant. 可说明适用芯片、格式或约束。"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "How could we verify it? · 如何验证"
+      description: "A small synthetic example or expected observable result. 请使用合成例子或描述期望的可观察结果。"

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CH340 外接实测 · STM32F103 | UART DMA Replay v1.8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#122d3f;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1040px;width:92%;margin:auto}header,footer,.top,h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cfdddf;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px Consolas,monospace}
+small,footer,.note,.axis,.key{color:#4a626f;font-size:13px}
+small{letter-spacing:.03em}p,h1,h2,h3,dl,dd{margin:0}h1{font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em;line-height:1.3}
+h1 span{color:#007463;white-space:nowrap}h2,h3{font-size:18px}.lead{margin:26px 0 20px}.lead p{margin-top:10px;color:#385463}
+.pass{color:#006b56;font-weight:700;border-bottom:3px solid #61cdb3;padding:2px 0}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:4px 11px;font-size:14px;color:#31596a;margin-top:11px}
+.route i{font-style:normal;color:#008573}.route span{white-space:nowrap}
+article{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid #d3e0e2;border-radius:14px;overflow:hidden;background:white;position:relative}
+.chart,.panel{padding:24px 26px;min-width:0}input{position:absolute;opacity:0;width:1px;height:1px}
+.axis,label{display:grid;grid-template-columns:87px 1fr 87px;align-items:center;gap:10px;padding:0 10px}
+.axis{margin:15px 0 7px}.axis span:last-child{grid-column:3}.axis span:last-child,label b{text-align:right}
+label{cursor:pointer;min-height:45px;border-radius:6px;font-size:14px;font-weight:600;margin:3px 0}label:hover{background:#edf4f7}
+.track{position:relative;background:#e8eff2}.track i{height:11px;background:#62899b;display:block}
+.track em{display:block;position:absolute;top:-4px;height:19px;width:2px;background:#152f43}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+.key span:before{display:inline-block;content:"";background:#008573;vertical-align:middle;margin-right:6px;width:20px;height:9px}
+.key span+span:before{width:2px;height:14px;background:#152f43}
+.panel{display:none;background:#123344;color:#f6fffd;font-size:14px}
+h3 span,.short,dt{color:#c1d7df;font-size:13px;font-weight:400}
+.ratio{color:#bce5dc;margin:8px 0 4px;line-height:1.3}
+strong{font-size:36px;letter-spacing:-.025em;color:#85ebcb;margin-right:4px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid #476171;padding:14px 0 0;margin-top:14px}
+dd{font-size:18px;font-weight:650}.short{margin-top:12px}
+#b1000000:checked~.chart [for=b1000000]{background:#dff4ed;color:#085a4b}
+#b1000000:checked~.chart [for=b1000000] i{background:#008573}
+#b1000000:focus-visible~.chart [for=b1000000]{outline:3px solid #216c9a}
+#b1000000:checked~.p1000000{display:block}
+#b500000:checked~.chart [for=b500000]{background:#dff4ed;color:#085a4b}
+#b500000:checked~.chart [for=b500000] i{background:#008573}
+#b500000:focus-visible~.chart [for=b500000]{outline:3px solid #216c9a}
+#b500000:checked~.p500000{display:block}
+#b250000:checked~.chart [for=b250000]{background:#dff4ed;color:#085a4b}
+#b250000:checked~.chart [for=b250000] i{background:#008573}
+#b250000:focus-visible~.chart [for=b250000]{outline:3px solid #216c9a}
+#b250000:checked~.p250000{display:block}
+#b115200:checked~.chart [for=b115200]{background:#dff4ed;color:#085a4b}
+#b115200:checked~.chart [for=b115200] i{background:#008573}
+#b115200:focus-visible~.chart [for=b115200]{outline:3px solid #216c9a}
+#b115200:checked~.p115200{display:block}
+.note{margin:11px 0 18px}details{border-block:1px solid #cddbdd}
+.timing{margin:22px 0}.timing .top{margin-bottom:9px}.edges{display:grid;align-items:center;gap:12px;grid-template-columns:90px 1fr 110px 120px 105px;text-align:right;font-size:14px;padding:6px 0;border-bottom:1px solid #dae3e6}
+.edges>:first-child,.headings div{text-align:left}.headings,.headings small{font-size:13px;color:#45606e}.headings small{display:block;font-size:12px}
+.headings div span,.edges b:last-child{color:#9a420a}.bits{display:flex}.bits i,.bits em{height:11px}
+.bits i{background:linear-gradient(to right,#62899b calc(100% - 2px),transparent 0) 0/10% 100%}
+.bits em{background:#be5813}
+summary{cursor:pointer;padding:14px 0;font-size:16px;font-weight:650}
+.scroll{overflow:auto;max-height:410px;scrollbar-color:#8aa6ac #edf2f2}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{font-weight:500;text-align:right;padding:7px 9px;border-bottom:1px solid #d5e1e2}th:first-child{text-align:left}
+thead th{background:#e5eeed;position:sticky;top:0}tbody th{font-family:Consolas,monospace}td:last-child{color:#006656}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:24px 44px;margin:24px auto}
+.notes p{color:#405d6b;font-size:14px;margin-top:6px}footer{padding:14px 0 24px;border-top:1px solid #cfdddf}
+code{overflow-wrap:anywhere}
+@media(max-width:950px){.chart,.panel{padding:20px}.axis,label{grid-template-columns:74px 1fr 76px;gap:7px;padding:0 7px}}
+@media(max-width:790px){article,.notes{grid-template-columns:1fr}.lead{margin:18px 0}.route{font-size:13px;gap:3px 8px}.notes{gap:16px}
+.edges{grid-template-columns:1.1fr 1fr 1fr 1fr;font-size:13px;gap:4px}.edges div{display:none}.headings,.headings small{font-size:12px}
+header{padding:12px 0}.brand{font-size:15px}.chart,.panel{padding:17px}.axis{margin:9px 0 4px}label{min-height:40px}.key{margin-top:8px}
+h2,h3{font-size:16px}dl{gap:9px}dd{font-size:17px}.lead p{font-size:14px}.ratio strong{font-size:30px}}
+@media(max-width:420px){.chart,.panel{padding:14px 12px}.axis,label{grid-template-columns:69px 1fr 71px;font-size:13px;gap:5px;padding:0 5px}
+small{font-size:12px}.key{gap:4px 12px;font-size:12px}.pass{font-size:14px}dd{font-size:15px}h1{font-size:23px}}
+@media print{article{display:block}.panel{display:block;color:#122d3f;background:white;break-inside:avoid}.panel *{color:#122d3f}.scroll{max-height:none;overflow:visible}table{font-size:9px}th,td{padding:3px}}
+</style></head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" width="32" height="22" viewBox="0 0 32 22">
+<path d="M0 17H6V5H15V17H24V5H32" fill="none" stroke="#008573" stroke-width="3"/></svg>
+UART DMA Replay</div><small>v1.8　/　STM32F103C8T6</small></header>
+<main><section class="lead">
+<div class="top"><h1>外接 CH340，逐帧核对 <span>208,896 帧</span></h1>
+<div class="pass">18 / 18 轮通过</div></div>
+<p>主机发送 6,684,672 B，板端全部接收。每轮的帧序号、载荷和 CRC 均匹配，未记录数据缺口、串口或 DMA 错误。</p>
+<div class="route"><span>CH340 发送</span><i>→</i><span>PA10 · USART1 接收</span><i>→</i><span>DMA1 通道 5 · 128 B 环形缓冲</span><i>→</i><span>C11 逐帧校验</span></div>
+</section>
+<article aria-label="按波特率切换测量结果">
+<input type="radio" id="b1000000" name="baud" aria-label="1,000,000 Bd" checked><input type="radio" id="b500000" name="baud" aria-label="500,000 Bd"><input type="radio" id="b250000" name="baud" aria-label="250,000 Bd"><input type="radio" id="b115200" name="baud" aria-label="115,200 Bd">
+<section class="chart"><h2>选择波特率，查看 1 MiB 实测</h2>
+<div class="axis"><span>设置 · Bd</span><span>实测 · B/s</span></div>
+<label for="b1000000">
+<span>1,000,000</span>
+<span class="track" aria-hidden="true"><i style="width:87.28091%"></i>
+<em style="left:96.61836%"></em></span>
+<b>90,335.7</b>
+</label><label for="b500000">
+<span>500,000</span>
+<span class="track" aria-hidden="true"><i style="width:48.06158%"></i>
+<em style="left:48.30918%"></em></span>
+<b>49,743.7</b>
+</label><label for="b250000">
+<span>250,000</span>
+<span class="track" aria-hidden="true"><i style="width:24.16629%"></i>
+<em style="left:24.15459%"></em></span>
+<b>25,012.1</b>
+</label><label for="b115200">
+<span>115,200</span>
+<span class="track" aria-hidden="true"><i style="width:11.15466%"></i>
+<em style="left:11.13043%"></em></span>
+<b>11,545.1</b>
+</label>
+<div class="key"><span>接收速率</span><span>8N1 参考值 · 波特率 ÷ 10</span></div></section>
+<section class="panel p1000000" aria-label="1,000,000 Bd 测量结果">
+<h3>1,000,000 Bd <span>1 MiB × 3 轮</span></h3>
+<p class="ratio"><strong>90.34%</strong> 标称连续速率</p>
+<p>实测 <b>90,335.7</b> B/s，8N1 参考值 <b>100,000</b> B/s。</p>
+<dl>
+<div><dt>每轮核对帧数</dt><dd>32,768</dd></div>
+<div><dt>首末中断间隔</dt><dd>11.6068 s</dd></div>
+<div><dt>最长半环间隔</dt><dd>4,087.92 µs</dd></div>
+<div><dt>队列峰值</dt><dd>64 / 512 槽</dd></div>
+</dl><p class="short">另测 32 KiB × 3 轮，接收速率中位数 90,346.1 B/s。</p></section><section class="panel p500000" aria-label="500,000 Bd 测量结果">
+<h3>500,000 Bd <span>1 MiB × 1 轮</span></h3>
+<p class="ratio"><strong>99.49%</strong> 标称连续速率</p>
+<p>实测 <b>49,743.7</b> B/s，8N1 参考值 <b>50,000</b> B/s。</p>
+<dl>
+<div><dt>每轮核对帧数</dt><dd>32,768</dd></div>
+<div><dt>首末中断间隔</dt><dd>21.0783 s</dd></div>
+<div><dt>最长半环间隔</dt><dd>1,297.28 µs</dd></div>
+<div><dt>队列峰值</dt><dd>64 / 512 槽</dd></div>
+</dl><p class="short">另测 32 KiB × 3 轮，接收速率中位数 49,739.6 B/s。</p></section><section class="panel p250000" aria-label="250,000 Bd 测量结果">
+<h3>250,000 Bd <span>1 MiB × 1 轮</span></h3>
+<p class="ratio"><strong>100.05%</strong> 标称连续速率</p>
+<p>实测 <b>25,012.1</b> B/s，8N1 参考值 <b>25,000</b> B/s。</p>
+<dl>
+<div><dt>每轮核对帧数</dt><dd>32,768</dd></div>
+<div><dt>首末中断间隔</dt><dd>41.9202 s</dd></div>
+<div><dt>最长半环间隔</dt><dd>6,344.23 µs</dd></div>
+<div><dt>队列峰值</dt><dd>64 / 512 槽</dd></div>
+</dl><p class="short">另测 32 KiB × 3 轮，接收速率中位数 25,013.7 B/s。</p></section><section class="panel p115200" aria-label="115,200 Bd 测量结果">
+<h3>115,200 Bd <span>1 MiB × 1 轮</span></h3>
+<p class="ratio"><strong>100.22%</strong> 标称连续速率</p>
+<p>实测 <b>11,545.1</b> B/s，8N1 参考值 <b>11,520</b> B/s。</p>
+<dl>
+<div><dt>每轮核对帧数</dt><dd>32,768</dd></div>
+<div><dt>首末中断间隔</dt><dd>90.8190 s</dd></div>
+<div><dt>最长半环间隔</dt><dd>5,548.50 µs</dd></div>
+<div><dt>队列峰值</dt><dd>64 / 512 槽</dd></div>
+</dl><p class="short">另测 32 KiB × 3 轮，接收速率中位数 11,544.8 B/s。</p></section>
+</article>
+<p class="note">同档同长度的速率和用时取中位数，最长间隔和队列峰值取最大值。8N1 每字节占 10 位，参考值假设字节间无额外停顿。板端按标称时钟换算，实测值可略高于参考值。</p>
+<section class="timing">
+<div class="top"><h2>1 MBd 档，相邻字节的起始位平均相隔 11.01 µs</h2>
+<small>另测 12 轮 · PA10 输入捕获</small></div>
+<div class="edges headings"><span>设置 · Bd</span><div>8N1 共 10 位 <span>＋ 额外间隔</span></div>
+<span>位宽<small>周期</small></span><span>字节间距<small>周期</small></span>
+<span>额外间隔<small>位时间</small></span></div>
+<div class="edges">
+<b>1,000,000</b><div class="bits" aria-hidden="true">
+<i style="width:90.78411%"></i><em style="width:9.21589%"></em>
+</div><span>63.97</span><span>704.62</span><b>+1.0151</b></div><div class="edges">
+<b>500,000</b><div class="bits" aria-hidden="true">
+<i style="width:90.78411%"></i><em style="width:0.30087%"></em>
+</div><span>127.92</span><span>1,283.60</span><b>+0.0331</b></div><div class="edges">
+<b>250,000</b><div class="bits" aria-hidden="true">
+<i style="width:90.77749%"></i><em style="width:0.00000%"></em>
+</div><span>255.87</span><span>2,558.53</span><b>-0.0007</b></div><div class="edges">
+<b>115,200</b><div class="bits" aria-hidden="true">
+<i style="width:90.78220%"></i><em style="width:0.00000%"></em>
+</div><span>554.33</span><span>5,543.25</span><b>-0.0002</b></div>
+<p class="note">TIM1 通道 3 在每轮开头锁存 144 个下降沿的时间戳，程序据此分析 60 个完整字节。
+时间按 64 MHz 折算。每轮以平均字节间距除以位宽，再减去 10，得到额外间隔。各列分别取中位数，接近零的负值可能来自采样误差。</p>
+</section>
+<details><summary>查看 18 轮原始计数与核对结果</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="逐轮数据，可横向滚动">
+<table><thead><tr><th>采集目录</th><th>帧数</th><th>计时字节</th><th>DWT 周期</th>
+<th>接收 B/s</th><th>半环间隔范围 · µs</th><th>峰值槽数</th><th>复核</th></tr></thead>
+<tbody><tr><th scope="row">external-1000000-1048576-0-r1</th>
+<td>32,768</td><td>1,048,512</td><td>742,969,314</td>
+<td>90,319.70</td><td>705.44 – 4,087.92</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-1000000-1048576-0-r2</th>
+<td>32,768</td><td>1,048,512</td><td>742,721,876</td>
+<td>90,349.79</td><td>705.38 – 1,169.38</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-1000000-1048576-0-r3</th>
+<td>32,768</td><td>1,048,512</td><td>742,837,368</td>
+<td>90,335.75</td><td>705.41 – 2,004.75</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-1000000-32768-0-r1</th>
+<td>1,024</td><td>32,704</td><td>23,167,558</td>
+<td>90,344.27</td><td>705.50 – 713.62</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-1000000-32768-0-r2</th>
+<td>1,024</td><td>32,704</td><td>23,163,844</td>
+<td>90,358.75</td><td>705.45 – 712.64</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-1000000-32768-0-r3</th>
+<td>1,024</td><td>32,704</td><td>23,167,099</td>
+<td>90,346.05</td><td>705.56 – 713.69</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-500000-1048576-0-r1</th>
+<td>32,768</td><td>1,048,512</td><td>1,349,009,519</td>
+<td>49,743.73</td><td>1,282.88 – 1,297.28</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-500000-32768-0-r1</th>
+<td>1,024</td><td>32,704</td><td>42,075,376</td>
+<td>49,745.39</td><td>1,283.08 – 1,295.34</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-500000-32768-0-r2</th>
+<td>1,024</td><td>32,704</td><td>42,080,704</td>
+<td>49,739.09</td><td>1,283.12 – 1,293.48</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-500000-32768-0-r3</th>
+<td>1,024</td><td>32,704</td><td>42,080,256</td>
+<td>49,739.62</td><td>1,283.11 – 1,295.25</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-250000-1048576-0-r1</th>
+<td>32,768</td><td>1,048,512</td><td>2,682,891,248</td>
+<td>25,012.11</td><td>2,556.48 – 6,344.23</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-250000-32768-0-r1</th>
+<td>1,024</td><td>32,704</td><td>83,678,785</td>
+<td>25,012.98</td><td>2,556.73 – 2,560.53</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-250000-32768-0-r2</th>
+<td>1,024</td><td>32,704</td><td>83,676,256</td>
+<td>25,013.74</td><td>2,556.72 – 2,560.77</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-250000-32768-0-r3</th>
+<td>1,024</td><td>32,704</td><td>83,674,880</td>
+<td>25,014.15</td><td>2,556.50 – 2,560.75</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-115200-1048576-0-r1</th>
+<td>32,768</td><td>1,048,512</td><td>5,812,417,574</td>
+<td>11,545.07</td><td>5,538.67 – 5,548.50</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-115200-32768-0-r1</th>
+<td>1,024</td><td>32,704</td><td>181,320,687</td>
+<td>11,543.39</td><td>5,539.80 – 5,548.52</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-115200-32768-0-r2</th>
+<td>1,024</td><td>32,704</td><td>181,292,827</td>
+<td>11,545.17</td><td>5,539.23 – 5,547.97</td>
+<td>64</td><td>通过</td></tr><tr><th scope="row">external-115200-32768-0-r3</th>
+<td>1,024</td><td>32,704</td><td>181,298,285</td>
+<td>11,544.82</td><td>5,539.25 – 5,547.95</td>
+<td>64</td><td>通过</td></tr></tbody></table></div>
+<p class="note">每轮对照主机发送回执、接收固件及其 SRAM 回读、调试日志和板端报告。板端保留最后 128 B 供独立比对。</p></details>
+<div class="notes">
+<section><h2>为什么接收慢一些，帧仍然齐全？</h2>
+<p>板内测试用同一时钟循环发送 4 帧。这次 CH340 和单片机使用独立时钟，每轮从序号 0 递增。字节间的停顿会拉低平均速率，板端根据序号和数据检查是否缺帧。短时采样只反映该窗口的节奏，无法单独确定停顿来源。</p></section>
+<section><h2>如何计时？</h2>
+<p>每收满半环 64 B 触发一次 DMA 中断。用首末中断之间的 DWT 周期数除以标称 64 MHz，得到用时。速率用总字节数扣除首个 64 B 后除以用时。每帧 32 B，含 24 B 应用载荷。</p></section>
+</div></main>
+<footer><span>在仓库根目录离线复核</span><code>python -m bench.f103.external.audit</code></footer>
+</body></html>

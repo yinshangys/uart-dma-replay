@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="378" viewBox="0 0 1040 378" role="img" aria-labelledby="title desc">
+<title id="title">STM32F103 receive throughput · 串口接收速率</title>
+<desc id="desc">CH340 to USART1, 8N1, 1 MiB per run. Median kB/s in baud order: 11.545, 25.012, 49.744, 90.336</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+<rect x="0" y="0" width="1040" height="378" rx="0" fill="#f5f9f8"/>
+<text x="35" y="48" font-size="30" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="text">Receive throughput</text>
+<text x="338" y="47" font-size="22" fill="#007966" font-weight="700" text-anchor="start" letter-spacing="0" class="text">串口接收速率</text>
+<text x="1005" y="45" font-size="17" fill="#476473" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">CH340  →  STM32F103   /   8N1</text>
+<path d="M36 70h968" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="37" y="101" font-size="17" fill="#476473" font-weight="700" text-anchor="start" letter-spacing="0" class="text">Baud  /  Bd</text>
+<text x="897" y="101" font-size="17" fill="#476473" font-weight="700" text-anchor="end" letter-spacing="0" class="text">kB/s</text>
+<text x="987" y="101" font-size="17" fill="#476473" font-weight="700" text-anchor="end" letter-spacing="0" class="text">Runs</text>
+<path d="M193 113V302" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="193" y="101" font-size="16" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="mono">0</text>
+<path d="M343 113V302" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="343" y="101" font-size="16" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="mono">25</text>
+<path d="M493 113V302" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="493" y="101" font-size="16" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="mono">50</text>
+<path d="M643 113V302" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="643" y="101" font-size="16" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="mono">75</text>
+<path d="M793 113V302" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="793" y="101" font-size="16" fill="#476473" font-weight="400" text-anchor="middle" letter-spacing="0" class="mono">100</text>
+<text x="37" y="142" font-size="19" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">115,200</text>
+<rect x="193" y="126" width="600" height="20" rx="2" fill="#e0ebe9"/>
+<rect x="193" y="126" width="69.270" height="20" rx="2" fill="#007966"/>
+<path d="M262.12 122v28" stroke="#a3441d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="897" y="142" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">11.545</text>
+<text x="987" y="142" font-size="19" fill="#112e3b" font-weight="400" text-anchor="end" letter-spacing="0" class="mono">1</text>
+<text x="37" y="190" font-size="19" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">250,000</text>
+<rect x="193" y="174" width="600" height="20" rx="2" fill="#e0ebe9"/>
+<rect x="193" y="174" width="150.073" height="20" rx="2" fill="#007966"/>
+<path d="M343.00 170v28" stroke="#a3441d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="897" y="190" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">25.012</text>
+<text x="987" y="190" font-size="19" fill="#112e3b" font-weight="400" text-anchor="end" letter-spacing="0" class="mono">1</text>
+<text x="37" y="238" font-size="19" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">500,000</text>
+<rect x="193" y="222" width="600" height="20" rx="2" fill="#e0ebe9"/>
+<rect x="193" y="222" width="298.462" height="20" rx="2" fill="#007966"/>
+<path d="M493.00 218v28" stroke="#a3441d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="897" y="238" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">49.744</text>
+<text x="987" y="238" font-size="19" fill="#112e3b" font-weight="400" text-anchor="end" letter-spacing="0" class="mono">1</text>
+<text x="37" y="286" font-size="19" fill="#112e3b" font-weight="700" text-anchor="start" letter-spacing="0" class="mono">1,000,000</text>
+<rect x="193" y="270" width="600" height="20" rx="2" fill="#e0ebe9"/>
+<rect x="193" y="270" width="542.014" height="20" rx="2" fill="#007966"/>
+<path d="M793.00 266v28" stroke="#a3441d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="897" y="286" font-size="19" fill="#112e3b" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">90.336</text>
+<text x="987" y="286" font-size="19" fill="#112e3b" font-weight="400" text-anchor="end" letter-spacing="0" class="mono">3</text>
+<path d="M36 316h968" stroke="#cbdedb" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="38" y="340" width="21" height="13" rx="1" fill="#007966"/>
+<text x="69" y="353" font-size="17" fill="#112e3b" font-weight="400" text-anchor="start" letter-spacing="0" class="text">Median  /  实测中位数</text>
+<path d="M293 337v18" stroke="#a3441d" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="308" y="353" font-size="17" fill="#112e3b" font-weight="400" text-anchor="start" letter-spacing="0" class="text">Baud ÷ 10  /  无间隙参考</text>
+<text x="1003" y="353" font-size="17" fill="#476473" font-weight="400" text-anchor="end" letter-spacing="0" class="mono">1 MiB × 6   ·   1 kB = 1000 B</text>
+</svg>

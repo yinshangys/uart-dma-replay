@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UART DMA Replay · 串口实测与故障诊断</title>
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="wrap mast">
+<div class="logo"><svg viewBox="0 0 48 30" width="41" height="28" aria-hidden="true"><path d="M0 23H9V7H19V23H29V7H39V23H48" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>UART DMA Replay <small>v2.9</small></div>
+<nav aria-label="主导航"><button data-tab="lab" class="on">实测对照</button><button data-tab="cube">HAL 实测</button><button data-tab="diag">逐事件诊断</button><button data-tab="public">公开案例</button><button data-tab="lifecycle">关停实验</button><button data-tab="guide">接入指南</button></nav>
+</div></header>
+<main>
+<section id="lab" class="wrap">
+<div class="intro"><div><p class="eyebrow">STM32F103C8T6 <span>／</span> CH340 <span>／</span> USART1 RX</p>
+<h1 id="headline"></h1><p id="lead"></p></div>
+<label id="rateLabel">串口设置 <select id="rate" aria-label="波特率"><option value="1000000">1,000,000 Bd</option><option value="115200">115,200 Bd</option></select></label></div>
+<div class="chapters" aria-label="选择实验">
+<button data-case="short" class="on"><span>01</span>短包与空闲中断</button>
+<button data-case="delay"><span>02</span>延迟一整圈</button>
+<button data-case="corrupt"><span>03</span>坏帧与重同步</button>
+<button data-case="run"><span>04</span>持续接收 160 MiB</button>
+</div>
+<div id="experiment" aria-live="polite"></div>
+<div class="tools"><button id="drill" class="go">查看逐事件记录 <span>↗</span></button>
+<button id="toggle">展开本档 16 组实验 <span>＋</span></button></div>
+<section id="matrix" hidden><h2>不定长接收与故障注入</h2>
+<p>点击实验名可查看逐事件记录。每行均使用独立的板端报告。发送量包含被故意损坏的字节，入队量包含等待重新同步时跳过的部分。</p>
+<div class="overflow"><table><thead><tr><th>实验</th><th>发送 B</th><th>入队 B</th><th>有效帧</th><th>HT / TC</th><th>IDLE</th><th>缺口</th><th>拒包</th></tr></thead><tbody id="entries"></tbody></table></div></section>
+<footer><span>STM32 实机记录 · 离线复核</span><code id="command">python lab.py check idle</code></footer>
+</section>
+<section id="cube" class="wrap" hidden>
+<div class="intro"><div><p class="eyebrow">STM32F103C8T6 <span>／</span> ST HAL + FreeRTOS <span>／</span> 64 MHz</p>
+<h1 id="cubeTitle"></h1><p id="cubeLead"></p></div>
+<label>串口设置 <select id="cubeRate" aria-label="HAL 波特率"><option value="1000000">1,000,000 Bd</option><option value="115200">115,200 Bd</option></select></label></div>
+<div class="chapters cubeChoices" aria-label="选择 HAL 实验">
+<button data-mode="fault"><span>01</span>覆盖与重复交付</button>
+<button data-mode="lineage"><span>02</span>追踪重复字节</button>
+<button data-mode="cost"><span>03</span>接收开销对照</button>
+</div>
+<div id="callbackPicker" role="group" aria-label="逐次查看 HAL 回调" hidden>
+<button id="callbackPrev" aria-label="上一次回调">← 上一步</button>
+<div id="callbackSteps"></div>
+<button id="callbackNext" aria-label="下一次回调">下一步 →</button>
+</div>
+<div id="cubeFigure" aria-live="polite"></div>
+<details id="cubeTable">
+<summary>查看本档 34 份板端报告</summary>
+<p>前 28 份使用常规固件。最后 6 份来自独立的中断屏蔽实验。交付帧数按实际回调次数统计，包含重复交付。表中仅对连续 32 KiB 输入计算耗时占比。</p>
+<div class="overflow"><table><thead><tr><th>采集目录</th><th>发送 B</th><th>入队 B</th><th>交付帧</th><th>缺口</th><th>队列峰值</th><th>接收占比</th></tr></thead><tbody id="cubeRows"></tbody></table></div>
+</details>
+<footer><span>68 份实板报告 · bench/f103/cube/data</span><code>python lab.py check cube</code></footer>
+</section>
+<section id="diag" hidden><iframe title="独立故障诊断器" id="sheet"></iframe></section>
+<section id="lifecycle" hidden><iframe title="关闭与重开时的缓冲区状态" id="lifeFrame"></iframe></section>
+<section id="public" hidden><iframe title="公开案例与主机回放" id="publicFrame"></iframe></section>
+<section id="guide" class="wrap" hidden>
+<div class="intro"><div><p class="eyebrow">GET STARTED</p><h1>从一次真实的串口故障开始</h1><p>在解压后的项目根目录运行。离线诊断只需 Python 标准库。</p></div></div>
+<div class="how"><article><strong>01</strong><div><h2>重建本页和诊断报告</h2>
+<p>先核对原始记录，再从记录重建交互报告。报告保存在 <code>build/triage</code>，含网页、诊断 JSON 和可重新导入的输入。</p>
+<pre>python lab.py check
+python triage.py --all
+python showcase.py</pre></div></article>
+<article><strong>02</strong><div><h2>分析自己的数据</h2>
+<p>用 <code>firmware/trace_recorder.h</code> 记录现场事件，或按 <code>docs/TRIAGE.md</code> 构造带时间戳的记录。下例对指定的事件文件执行诊断，最后一条命令演示如何复算已经导出的输入。</p>
+<pre>python triage.py capture.json --out build/my-report
+python triage.py build/triage/traces.json --out build/replay</pre></div></article>
+<article><strong>03</strong><div><h2>把接收组件移到你的工程</h2>
+<p>从 <code>docs/API.md</code> 和 <code>firmware/integration</code> 开始。DMA 与 UART 中断共用一个串行化的生产者，任务端只设一个消费者。先在主机跑例程，接板前核对芯片、引脚和时钟。</p>
+<pre>python -m unittest discover -s tests -p "test_integration*.py" -v</pre></div></article></div>
+<footer>本页只读取随包归档。实验步骤见 bench/f103/cube/README.md，接线见 docs/media/wiring.svg。</footer></section>
+</main>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>@@SCRIPT@@</script></body></html>

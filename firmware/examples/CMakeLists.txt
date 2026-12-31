@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.18)
+project(udr_examples LANGUAGES C)
+
+add_library(udr_port INTERFACE)
+target_include_directories(udr_port INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/..")
+target_compile_features(udr_port INTERFACE c_std_11)
+
+option(UDR_HOST "Build native demos and host tests" ON)
+option(UDR_FREERTOS "Compile the Cortex-M4 FreeRTOS example as an object" OFF)
+option(UDR_HAL "Compile the STM32F4 HAL example as an object" OFF)
+set(UDR_HAL_INCLUDE_DIRS "" CACHE STRING "HAL, device, CMSIS and project include directories")
+set(UDR_DEVICE "STM32F407xx" CACHE STRING "CMSIS device selection")
+
+if(UDR_HOST)
+    enable_testing()
+    add_executable(udr_bare bare_metal.c)
+    add_executable(udr_test_port test_port.c)
+    add_executable(udr_test_hal test_hal.c stm32f4_hal.c)
+    target_include_directories(udr_test_hal PRIVATE mock)
+    foreach(t IN ITEMS udr_bare udr_test_port udr_test_hal)
+        target_link_libraries(${t} PRIVATE udr_port)
+        add_test(NAME ${t} COMMAND ${t})
+    endforeach()
+endif()
+
+if(UDR_FREERTOS)
+    set(kernel "${CMAKE_CURRENT_SOURCE_DIR}/../../vendor/FreeRTOS-Kernel")
+    add_library(udr_freertos OBJECT freertos_rx.c)
+    target_include_directories(udr_freertos PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/../../bench/rtos"
+        "${kernel}/include" "${kernel}/portable/GCC/ARM_CM4F")
+    target_link_libraries(udr_freertos PRIVATE udr_port)
+endif()
+
+if(UDR_HAL)
+    if(NOT UDR_HAL_INCLUDE_DIRS)
+        message(FATAL_ERROR "Set UDR_HAL_INCLUDE_DIRS to your vendor headers")
+    endif()
+    add_library(udr_hal OBJECT stm32f4_hal.c)
+    target_include_directories(udr_hal PRIVATE ${UDR_HAL_INCLUDE_DIRS})
+    target_compile_definitions(udr_hal PRIVATE ${UDR_DEVICE})
+    target_link_libraries(udr_hal PRIVATE udr_port)
+endif()

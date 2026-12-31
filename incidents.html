@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UART DMA Replay · 公开问题回放</title>
+<style>
+:root{--ink:#132e39;--dim:#4e6771;--teal:#006b60;--paper:#f2f5f4;--line:#d2dede;--dark:#102f3b;
+  --mint:#81ecc9;--warm:#aa4613;--mono:Consolas,"Microsoft Yahei",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{width:92%;max-width:1120px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.mast,.brand,.row,.controls,.facts{display:flex;align-items:center;gap:12px}
+.mast,.row{justify-content:space-between}
+.mast{min-height:66px}
+.brand{font:700 19px var(--mono);gap:9px;white-space:nowrap}
+.brand svg{color:var(--teal)}
+.brand small{font:13px var(--mono);color:var(--dim);border:1px solid var(--line);border-radius:5px;padding:3px 6px}
+p,h1,h2{margin:0}
+button{cursor:pointer;background:none;border:none;padding:0;color:inherit;font:inherit;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible{outline:3px solid #2b95d7;outline-offset:2px}
+button:disabled{cursor:default;opacity:.48}
+nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:1;align-self:stretch;max-width:100%}
+nav[data-count="1"]{max-width:220px}
+nav button{min-width:0;border-bottom:3px solid transparent;color:var(--dim);padding:10px 3px 7px;line-height:1.45}
+nav b,nav small{display:block}
+nav b{font:600 15px/1.45 var(--mono)}
+nav small{font-size:12px}
+nav button:hover{background:#f3f8f7;color:var(--teal)}
+nav button[aria-pressed=true]{color:var(--teal);border-color:currentColor;background:#e9f6f1}
+.intro{padding:24px 0 21px}
+.intro .row{flex-wrap:wrap;gap:5px 12px}
+.origin{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+#status{font-size:12px;line-height:1.6;padding:1px 8px;border-radius:5px;color:#395963;background:#e0e9ea}
+#status.candidate{color:#884207;background:#ffebce}
+.kicker,a,.metric{font-size:13px;font-weight:650;color:var(--teal)}
+.kicker{letter-spacing:.04em}
+a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+h1{font-size:clamp(23px,3vw,36px);letter-spacing:-.025em;line-height:1.35;margin:6px 0;text-wrap:balance}
+h1 span{display:inline-block;max-width:100%}
+h2{font-size:18px}
+p{color:var(--dim);text-wrap:pretty}
+#summary{max-width:92ch}
+.workspace{background:white;box-shadow:0 4px 12px #28414d09;display:grid;grid-template-columns:1fr 1.28fr;
+  align-items:stretch;border-radius:14px}
+.workspace>*,.facts>*{min-width:0}
+.comparison,.trace{padding:22px 26px 24px}
+.trace{background:var(--dark);color:white;border-radius:0 14px 14px 0}
+.controls{gap:7px}
+.controls button{border:1px solid #52717b;border-radius:6px;padding:6px 11px;color:#edfffc;font-size:13px}
+.controls button:enabled:hover{color:var(--mint);border-color:currentColor}
+.trace .row{flex-wrap:wrap}
+#steps,#runs{display:grid;gap:7px;margin:14px 0 0}
+#steps button{display:grid;grid-template-columns:25px minmax(27%,1fr) minmax(0,max-content);align-items:center;gap:10px;
+  border-radius:7px;background:#1d404d;padding:10px 14px;text-align:left;color:#e7f3f6;font-size:14px}
+#steps button:hover{background:#2a515f}
+#steps button[aria-pressed=true]{background:#20594f;box-shadow:inset 3px 0 var(--mint)}
+#steps b{font:600 14px var(--mono);color:#b1ccd4}
+#steps code{font:600 15px var(--mono);text-align:right}
+#steps button[aria-pressed=true] :is(code,b){color:var(--mint)}
+#steps button>*{min-width:0}
+#detail{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:14px;margin-top:16px;
+  padding-top:14px;border-top:1px solid #ffffff26}
+#counter{font:600 13px/1.8 var(--mono);color:var(--mint)}
+#explanation{color:#e4eff2;font-size:14px;min-height:3.2em}
+.metric{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 9px}
+.metric span:last-child{font-weight:400;color:var(--dim)}
+#runs button{padding:12px 14px 13px;border:1px solid var(--line);border-radius:9px;text-align:left}
+#runs button:hover{border-color:#68a99f}
+#runs button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#f1f8f6}
+#runs b{font-size:15px}
+#runs .row{gap:4px 12px;flex-wrap:wrap}
+#runs strong{font:700 23px var(--mono)}
+#runs small{font-size:13px;color:var(--dim)}
+#runs .row+.row{margin-top:6px}
+#runs .match{color:var(--teal)}
+#runs .miss{color:var(--warm)}
+.track{display:block;background:#dce9e8;height:5px;border-radius:4px;margin-top:8px}
+.track i{display:block;height:100%;border-radius:4px;background:currentColor}
+#note{margin-top:14px;font-size:14px}
+.facts{align-items:start;margin:22px 0 24px;gap:40px}
+.facts>div{flex:1}
+.facts h2{font-size:15px;color:var(--teal);margin-bottom:4px}
+.facts p{font-size:14px}
+footer{padding:14px 0 24px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+@media(max-width:1140px){
+ .mast{flex-direction:column;gap:9px;padding-top:13px}
+ nav[data-count="1"]{align-self:center;width:100%}
+}
+@media(max-width:890px){
+ .comparison,.trace{padding:18px}nav b{font-size:14px}
+ #steps button{grid-template-columns:21px 1fr;gap:3px 9px}
+ #steps code{grid-column:2;text-align:left}
+}
+@media(max-width:740px){
+ nav{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:3px}
+ nav[data-count="1"]{grid-template-columns:1fr}
+ nav:is([data-count="2"],[data-count="4"]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav:is([data-count="7"],[data-count="8"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+ nav button{padding:7px 1px 4px;text-wrap:balance}
+ nav b{font-size:13px}
+ .intro{padding:17px 0}
+ .workspace{display:block}
+ .trace{border-radius:0 0 14px 14px}
+ .comparison,.trace{padding:16px}
+ #steps button{grid-template-columns:22px minmax(27%,1fr) minmax(0,max-content);gap:8px;padding:11px 10px}
+ #steps code{grid-column:3;text-align:right}
+ #runs button{padding:10px 11px}
+ .facts{display:grid;gap:14px;margin:17px 0}
+ .controls button{min-height:40px}
+ .row h2{font-size:16px}
+ #detail{gap:10px}
+}
+@media(max-width:510px){
+ .origin{display:contents}
+ .intro .row{display:grid;grid-template-columns:1fr auto;justify-items:start}
+ #status{grid-row:2;grid-column:1/-1}
+ #steps button{grid-template-columns:20px minmax(0,1fr);gap:2px 8px}
+ #steps code{grid-column:2;text-align:left}
+ .brand{font-size:17px}
+ .controls button{padding:6px 8px}
+}
+@media(max-width:370px){
+ nav b{font-size:12px}
+}
+.embedded .brand{display:none}
+.embedded .mast{justify-content:center;min-height:48px;padding-top:0}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<div class="brand"><svg viewBox="0 0 48 30" width="41" height="28" aria-hidden="true">
+<path d="M0 23H9V7H19V23H29V7H39V23H48" fill="none" stroke="currentColor" stroke-width="3.5"/>
+</svg>UART DMA Replay <small>v2.9</small></div>
+<nav id="cases" aria-label="选择上游问题"></nav>
+</div></header>
+<main class="wrap">
+<noscript>请启用浏览器的 JavaScript 查看本地回放。</noscript>
+<div class="intro">
+<div class="row"><div class="origin"><span class="kicker">公开问题回放　<span id="position"></span></span>
+<span id="status"></span></div>
+<a href="#" id="issue" target="_blank" rel="noopener noreferrer"></a></div>
+<h1 id="title"></h1>
+<p id="summary"></p>
+</div>
+<div class="workspace">
+<section class="comparison" aria-labelledby="metric">
+<div class="metric"><span id="metric"></span><span>选择一条路径查看过程</span></div>
+<div id="runs" role="group" aria-label="对照路径"></div>
+<p id="note"></p>
+</section>
+<section class="trace" aria-labelledby="path">
+<div class="row"><h2 id="path"></h2><div class="controls">
+<button id="prev">← 上一步</button><button id="next">下一步 →</button></div></div>
+<div id="steps" role="group" aria-label="处理顺序"></div>
+<div id="detail" aria-live="polite"><span id="counter"></span><p id="explanation"></p></div>
+</section>
+</div>
+<section class="facts">
+<div><h2>如何复现</h2><p id="setup"></p></div>
+<div><h2>对照结论</h2><p id="conclusion"></p></div>
+</section>
+<footer>离线回放 · 在电脑上运行上游代码片段，用测试桩模拟外设和事件顺序。本页展示已保存的结果，未连接开发板。</footer>
+</main>
+<script id="records" type="application/json">[{"id":"h7","project":"STM32H7 · #120","url":"https://github.com/STMicroelectronics/stm32h7xx-hal-driver/issues/120","title":"收到 500 字节，为什么回调却报 2,048？","summary":"原帖给出了嵌套中断的调用栈。沿着它逐步回放，找出谁改写了 UART 保存的剩余字节数。","metric":"IDLE 上报长度","unit":"B","runs":[{"label":"1.11.7 · DMA 抢占","value":2048,"expected":500,"note":"扫描 1 至 2,047 字节，在同一调度条件下有 2,047 个长度被误报。本例还触发了 1 次普通接收完成回调。","steps":[["发现线路空闲","已收 500 B","开始处理 IDLE。此处是普通 DMA 模式，每次接收最多 2,048 字节。"],["保存剩余量","RxXferCount = 1548","从 DMA 计数器取出剩余量。2048 − 500 = 1548。"],["停止 DMA","TC 中断仍开","测试桩在关闭数据流的瞬间模拟传输完成标志。能否进入完成中断取决于中断开关和调度。"],["进入 DMA 完成回调","RxXferCount = 0","此时 UART 已从等待空闲切回标准接收。完成回调清零共享计数，还调用了一次普通接收完成函数。"],["上报空闲事件","Size = 2048 B","回到 UART 路径，读取此刻的共享计数。2048 − 0 = 2048。"]]},{"label":"1.11.7 · 延后处理","value":500,"expected":500,"note":"扫描 1 至 2,047 字节，在同一调度条件下有 0 个长度被误报。本例还触发了 0 次普通接收完成回调。","steps":[["发现线路空闲","已收 500 B","开始处理 IDLE。此处是普通 DMA 模式，每次接收最多 2,048 字节。"],["保存剩余量","RxXferCount = 1548","从 DMA 计数器取出剩余量。2048 − 500 = 1548。"],["停止 DMA","TC 中断仍开","测试桩在关闭数据流的瞬间模拟传输完成标志。能否进入完成中断取决于中断开关和调度。"],["推迟 DMA 中断","RxXferCount = 1548","先让 UART 走完停止流程。DMA 中断得到处理时，完成标志已经清除。"],["上报空闲事件","Size = 500 B","回到 UART 路径，读取此刻的共享计数。2048 − 1548 = 500。"]]},{"label":"1.11.5 · 先关中断","value":500,"expected":500,"note":"扫描 1 至 2,047 字节，在同一调度条件下有 0 个长度被误报。本例还触发了 0 次普通接收完成回调。","steps":[["发现线路空闲","已收 500 B","开始处理 IDLE。此处是普通 DMA 模式，每次接收最多 2,048 字节。"],["保存剩余量","RxXferCount = 1548","从 DMA 计数器取出剩余量。2048 − 500 = 1548。"],["停止 DMA","TC 中断已关","测试桩在关闭数据流的瞬间模拟传输完成标志。能否进入完成中断取决于中断开关和调度。"],["跳过 DMA 回调","RxXferCount = 1548","停止前已屏蔽完成中断。即使此时出现完成标志，也不会进入嵌套回调。"],["上报空闲事件","Size = 500 B","回到 UART 路径，读取此刻的共享计数。2048 − 1548 = 500。"]]}],"setup":"将原帖的约 500 字节固定为 500，容量设为 2,048。运行两个版本的 HAL 代码，在停止 DMA 时注入完成标志，切换中断处理顺序。","conclusion":"另做交叉编译，固定 UART，只替换 DMA 文件，结果随停止顺序改变。抢占时回调多报了 1,548 字节。应用最终读了多少还取决于接收代码。"},{"id":"f4","project":"STM32F4 · #34","url":"https://github.com/STMicroelectronics/stm32f4xx-hal-driver/issues/34","title":"256 字节全部收到，为什么只通知了一次空闲？","summary":"原帖分两次发送，每次 128 字节。第二次刚好填满一圈，触发了传输完成中断，却等不到第二个空闲回调。","metric":"IDLE 通知次数","unit":"次","runs":[{"label":"修复前 · 5319671","value":1,"expected":2,"steps":[["HT · 到达 128 B","新交付 128 B","前半环写满，接收程序取走第一批数据。"],["IDLE · 到达 128 B","新交付 0 B","这一批已经交给应用。空闲通知保留了分段信息，无需再复制字节。"],["TC · 到达 256 B","新交付 128 B","后半环写满，接收程序取走第二批数据。此时所有字节都已交付。"],["第二次线路空闲","缺少 IDLE","DMA 计数器已经重载。UART 空闲分支没有通知应用，依赖 IDLE 分段的程序会少一个边界。"]],"note":"两段数据共 256 字节，全都正确。单段长度从 1 扫到 512 字节，只在 256 和 512 字节时漏报。"},{"label":"修复后 · d680610","value":2,"expected":2,"steps":[["HT · 到达 128 B","新交付 128 B","前半环写满，接收程序取走第一批数据。"],["IDLE · 到达 128 B","新交付 0 B","这一批已经交给应用。空闲通知保留了分段信息，无需再复制字节。"],["TC · 到达 256 B","新交付 128 B","后半环写满，接收程序取走第二批数据。此时所有字节都已交付。"],["IDLE · 到达 256 B","新交付 0 B","这一批已经交给应用。空闲通知保留了分段信息，无需再复制字节。"]],"note":"两段数据共 256 字节，全都正确。单段长度从 1 扫到 512 字节，没有漏报。"}],"setup":"使用 256 字节循环缓冲区。两批之间和末尾各留一次空闲，同一进度先处理 DMA，再处理 UART。载荷由测试程序生成。","conclusion":"修复后，末尾的 TC 和 IDLE 位置相同。前者交付 128 字节，后者补齐通知，应用没有重复接收数据。"},{"id":"majerle","project":"MaJerle · #2","url":"https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx/issues/2","title":"64 字节收对了，为什么还会多一次零长度调用？","summary":"原帖发现数据处理函数偶尔会收到长度为零的调用。只检查最终的字节流，两版代码都会通过。","metric":"零长度调用","unit":"次","runs":[{"label":"修复前 · 6adc18f","value":1,"expected":0,"steps":[["HT · NDTR = 32","32 B","半环写满，消费函数处理前 32 字节。"],["TC · NDTR = 64","32 B、0 B","读完后半环，再从起点处理 0 字节。空调用发生在这里。"],["IDLE · NDTR = 64","未调用","位置没有继续移动，这次检查没有调用消费函数。"]],"note":"共调用 3 次，处理长度依次为 32、32、0 字节。最终 64 字节逐字节一致。"},{"label":"修复后 · e916a59","value":0,"expected":0,"steps":[["HT · NDTR = 32","32 B","半环写满，消费函数处理前 32 字节。"],["TC · NDTR = 64","32 B","读完后半环，写指针正好回到起点。跳过长度为零的第二段。"],["IDLE · NDTR = 64","未调用","位置没有继续移动，这次检查没有调用消费函数。"]],"note":"共调用 2 次，处理长度依次为 32、32 字节。最终 64 字节逐字节一致。"}],"setup":"测试程序构造 64 字节输入，在半满、整圈重载和空闲时依次读取 DMA 计数 32、64、64。原帖没有提供逐次计数。","conclusion":"这条路径的空调用发生在指针回到起点时。延迟到下一字节再处理，第二段已有 1 字节，两版都会正常处理。"},{"id":"rtthread","project":"RT-Thread · #6547","url":"https://github.com/RT-Thread/rt-thread/pull/6547","title":"首包连发 160 字节，为什么只上报 32？","summary":"同一批数据，中间停一次就能收齐通知。比较首次配置时保存的 DMA 剩余量。","metric":"累计上报长度","unit":"B","runs":[{"label":"修复前 · 连发","value":32,"expected":160,"steps":[["首次配置","保存余量 0 B","硬件准备接收 128 字节。旧版将软件记录置零。"],["HT · 到达 64 B","上报 0 B","剩余 64 不小于保存的 0。半满中断到达，驱动没有上报，保存值仍为 0。"],["TC · 到达 128 B","上报 0 B","计数器重载至 128。驱动算得 128 + 0 − 128 = 0，首圈没有通知。"],["IDLE · 到达 160 B","上报 32 B","DMA 还剩 96 字节。驱动记录更新为 96。"]],"note":"同一连续输入，DMA 每满一圈立即重载。扫描 1 至 256 字节，共 129 个长度上报不足。"},{"label":"修复后 · 连发","value":160,"expected":160,"steps":[["首次配置","保存余量 128 B","首次启动，软件记录与 DMA 计数器都从 128 开始。"],["HT · 到达 64 B","上报 64 B","DMA 还剩 64 字节。驱动记录更新为 64。"],["TC · 到达 128 B","上报 64 B","DMA 还剩 128 字节。驱动记录更新为 128。"],["IDLE · 到达 160 B","上报 32 B","DMA 还剩 96 字节。驱动记录更新为 96。"]],"note":"同一连续输入，DMA 每满一圈立即重载。扫描 1 至 256 字节，共 0 个长度上报不足。"},{"label":"修复前 · 提前停顿","value":160,"expected":160,"steps":[["首次配置","保存余量 0 B","硬件准备接收 128 字节。旧版将软件记录置零。"],["IDLE · 到达 32 B","上报 32 B","DMA 还剩 96 字节。驱动记录更新为 96。"],["HT · 到达 64 B","上报 32 B","DMA 还剩 64 字节。驱动记录更新为 64。"],["TC · 到达 128 B","上报 64 B","DMA 还剩 128 字节。驱动记录更新为 128。"],["IDLE · 到达 160 B","上报 32 B","DMA 还剩 96 字节。驱动记录更新为 96。"]],"note":"将前 32 字节单独发送，IDLE 先校准了旧版的计数。扫描 128 至 256 字节，共 0 个长度上报不足。"}],"setup":"按公开问题构造 128 字节循环缓冲区。主机模拟 DMA 剩余计数，执行 RT-Thread 的配置分支、半满及完成回调和接收中断处理。统计串口层收到的长度。","conclusion":"旧版首次半满时没有上报，首圈结束也未补报。修复把初始余量设为缓冲区容量。主机观测到的是驱动通知，未运行应用读任务。"},{"id":"zephyr","project":"Zephyr · #68313","url":"https://github.com/zephyrproject-rtos/zephyr/issues/68313","title":"前 32 字节全对，为什么接下来再也收不到？","summary":"Zephyr 的异步串口 Shell 来不及归还缓冲区。接收停止后，驱动的一次成功返回让应用错过了重启机会。","metric":"后续短包读出长度","unit":"B","runs":[{"label":"修复前 · 延后读","value":0,"expected":7,"steps":[["写满前三块","24 B","第四块正在接收。驱动请求下一块缓冲区，但 Shell 还没读走数据，暂时无法补充。"],["写满第四块","RX 已停止","下一块还没到。DMA 完成回调安排一次超时处理，测试程序执行它，驱动关闭接收。"],["首次补交缓冲区","返回 0","驱动返回成功，Shell 无从得知接收已停。"],["前四块均读完","重启 0 次","已读 32 B，逐字节一致。Shell 仅在收到 −EACCES 后调用接收启动函数。"],["再送入短包","读到 0 B","驱动仍处于禁用状态，模拟 DMA 无法写入后续数据。"]],"note":"四块缓冲区下，31,626 组容量和短包长度组合中，有 31,626 组未读全后续短包。"},{"label":"修复后 · 延后读","value":7,"expected":7,"steps":[["写满前三块","24 B","第四块正在接收。驱动请求下一块缓冲区，但 Shell 还没读走数据，暂时无法补充。"],["写满第四块","RX 已停止","下一块还没到。DMA 完成回调安排一次超时处理，测试程序执行它，驱动关闭接收。"],["首次补交缓冲区","−EACCES","驱动明确告诉 Shell 接收已停。"],["前四块均读完","重启 1 次","已读 32 B，逐字节一致。Shell 仅在收到 −EACCES 后调用接收启动函数。"],["再送入短包","读到 7 B","接收已开启。短包触发超时处理，Shell 读出全部字节。"]],"note":"四块缓冲区下，31,626 组容量和短包长度组合中，有 0 组未读全后续短包。"},{"label":"修复前 · 提前读","value":7,"expected":7,"steps":[["写满前三块","24 B","第四块正在接收。驱动请求下一块缓冲区，但 Shell 还没读走数据，暂时无法补充。"],["归还缓冲区","RX 仍在接收","先读走前三块，及时腾出缓冲区。第四块写满时已有下一块接替。"],["首次补交缓冲区","返回 0","缓冲区已排队，接收仍在进行。"],["前四块均读完","重启 0 次","已读 32 B，逐字节一致。Shell 仅在收到 −EACCES 后调用接收启动函数。"],["再送入短包","读到 7 B","接收已开启。短包触发超时处理，Shell 读出全部字节。"]],"note":"四块缓冲区下，31,626 组容量和短包长度组合中，有 0 组未读全后续短包。"}],"setup":"主机执行 STM32 串口驱动、异步缓冲管理和 Shell 的接收代码。用四块各 8 字节的缓冲区重建原帖的耗尽条件，再送 7 字节。容量、载荷与调度为程序构造。","conclusion":"上游修复 #69038 让迟到的请求返回 −EACCES。原有 Shell 随即重启接收。提前消费时，两版都能继续读到数据。"},{"id":"betaflight","project":"Betaflight · #15912","url":"https://github.com/betaflight/betaflight/issues/15912","title":"发送队列只占 10 字节，为什么会报满？","summary":"同一段数据从软件队列交给 DMA 时，旧驱动可能把两次读取拼成一个从未存在过的状态。","metric":"可用发送空间","unit":"B","runs":[{"label":"旧版 · 两次读尾指针之间","value":0,"expected":1013,"steps":[["发送队列","8 / 1022","写指针为 8，尾指针为 1022。末尾 2 字节加开头 8 字节，一共排队 10 字节。"],["读取两个指针","跨圈","软件读取队列位置时，上一段 DMA 已经完成，下一段尚未启动。"],["中断启动下一段","1022 → 0","把末尾 2 字节交给 DMA。尾指针归零，DMA 余量变为 2，此时没有新字节发出。"],["读取 DMA 余量","1 次","第一次读到尾指针 1022，选了跨圈公式。第二次却读到 0，程序把整圈也算进去，最后把可用空间截成 0。"],["报告可用空间","0 B","保留一个槽位。无论在哪个瞬间计算，正确值都是 1024 − 1 − 10 = 1013 字节。"]],"note":"相同时序的 5,462 组指针组合中，2,550 组余量不符，2,550 组误报已满。"},{"label":"旧版 · 读 DMA 余量前","value":1011,"expected":1013,"steps":[["发送队列","8 / 1022","写指针为 8，尾指针为 1022。末尾 2 字节加开头 8 字节，一共排队 10 字节。"],["读取两个指针","跨圈","软件读取队列位置时，上一段 DMA 已经完成，下一段尚未启动。"],["中断启动下一段","1022 → 0","把末尾 2 字节交给 DMA。尾指针归零，DMA 余量变为 2，此时没有新字节发出。"],["读取 DMA 余量","1 次","旧版先算出有 10 字节排队，又加了一次已经包含在其中的 2 字节。"],["报告可用空间","1011 B","保留一个槽位。无论在哪个瞬间计算，正确值都是 1024 − 1 − 10 = 1013 字节。"]],"note":"相同时序的 5,462 组指针组合中，5,212 组余量不符，2,010 组误报已满。"},{"label":"修复后 · 重新取样","value":1013,"expected":1013,"steps":[["发送队列","8 / 1022","写指针为 8，尾指针为 1022。末尾 2 字节加开头 8 字节，一共排队 10 字节。"],["读取两个指针","跨圈","软件读取队列位置时，上一段 DMA 已经完成，下一段尚未启动。"],["中断启动下一段","1022 → 0","把末尾 2 字节交给 DMA。尾指针归零，DMA 余量变为 2，此时没有新字节发出。"],["读取 DMA 余量","2 次","尾指针变了，丢弃第一次取样。重读后队列还有 8 字节，加上 DMA 的 2 字节，合计仍为 10。"],["报告可用空间","1013 B","保留一个槽位。无论在哪个瞬间计算，正确值都是 1024 − 1 − 10 = 1013 字节。"]],"note":"相同时序的 5,462 组指针组合中，0 组余量不符，0 组误报已满。"}],"setup":"按原帖示例取写指针 8、尾指针 1022，构造容量 1024 的环。执行上游计数和 STM32 LL 启动函数，指定一次抢占。","conclusion":"修复后复查尾指针，位置变化就重读。主机验证了余量计算，未测量设备上中断发生频率或日志丢失量。"},{"id":"c5","project":"STM32C5 · #15","url":"https://github.com/STMicroelectronics/stm32c5xx-drivers/issues/15","title":"重启接收返回成功，为什么第二帧还是丢了？","summary":"连续发送 AAA 和 BBB，中间留出空闲。观察首次完成回调执行前后，谁最后一次写了接收状态。","metric":"第二帧交付长度","unit":"B","runs":[{"label":"主线 · 默认配置","value":0,"expected":3,"steps":[["发送第一帧","AAA","接收区可容纳 16 字节。收到 3 字节后线路空闲，进入完成回调。"],["进入回调","ACTIVE","第一帧已经结束，驱动却仍标记为接收中。"],["重新启动接收","HAL_OK","启动函数执行完毕，此时接收状态为 ACTIVE。"],["退出中断","IDLE","驱动在回调之后写入 IDLE，把刚成功重启的接收状态覆盖了。"],["发送第二帧 BBB","回调交付 0 B","每个字节都触发了中断。处理函数发现状态空闲，逐次请求清除接收数据。"]],"note":"本组 1,296 对帧长度中，1,244 对未交付第二帧。第一帧刚好填满时走另一条完成路径，两帧都能读到。"},{"label":"主线 · 开启状态检查","value":0,"expected":3,"steps":[["发送第一帧","AAA","接收区可容纳 16 字节。收到 3 字节后线路空闲，进入完成回调。"],["进入回调","ACTIVE","第一帧已经结束，驱动却仍标记为接收中。"],["重新启动接收","HAL_BUSY","状态检查发现旧接收仍为 ACTIVE，拒绝本次重启。"],["退出中断","IDLE","旧接收结束时才写入 IDLE，回调里的重启请求已被拒绝。"],["发送第二帧 BBB","回调交付 0 B","接收中断没有重新使能，三个字节均未进入接收处理程序。"]],"note":"本组 1,296 对帧长度中，1,244 对未交付第二帧。第一帧刚好填满时走另一条完成路径，两帧都能读到。"},{"label":"主线 · 中断退出后重启","value":3,"expected":3,"steps":[["发送第一帧","AAA","接收区可容纳 16 字节。收到 3 字节后线路空闲，进入完成回调。"],["进入回调","ACTIVE","第一帧已经结束，驱动却仍标记为接收中。"],["退出中断","IDLE","应用还没有请求新接收，此时空闲符合预期。"],["重新启动接收","HAL_OK","启动函数执行完毕，此时接收状态为 ACTIVE。"],["发送第二帧 BBB","回调交付 3 B","第二帧的三个字节按顺序读出，又收到一次完成通知。"]],"note":"本组 1,296 对帧长度中，0 对未交付第二帧。第一帧刚好填满时走另一条完成路径，两帧都能读到。"},{"label":"本地验证 · 原帖建议","value":3,"expected":3,"steps":[["发送第一帧","AAA","接收区可容纳 16 字节。收到 3 字节后线路空闲，进入完成回调。"],["进入回调","IDLE","按原帖的建议，调用回调前先把旧接收置为空闲。"],["重新启动接收","HAL_OK","启动函数执行完毕，此时接收状态为 ACTIVE。"],["退出中断","ACTIVE","驱动没有再改写状态，新接收继续等待字节。"],["发送第二帧 BBB","回调交付 3 B","第二帧的三个字节按顺序读出，又收到一次完成通知。"]],"note":"本组 1,296 对帧长度中，0 对未交付第二帧。第一帧刚好填满时走另一条完成路径，两帧都能读到。"}],"setup":"按原帖构造 16 字节缓冲区，在主机执行 HAL 2.2.0 的非 DMA 中断接收路径。模拟 8 位接收，关闭 FIFO，比较立即重启与延后重启。","conclusion":"原帖建议在通知应用前先结束旧接收。我们对照了 2.1.0、2.2.0 和本地修改版。状态检查和回调注册开关均已覆盖，尚未上板。"},{"id":"zephyrpipe","project":"Zephyr · #121235","url":"https://github.com/zephyrproject-rtos/zephyr/issues/121235","title":"重新打开串口后，为什么 NEW 前面多出 LD？","summary":"同一条 Modem Pipe 关闭再打开，上一轮的半读事件可能先于新数据被交付。原帖第 7 节讨论跨次打开的残留。","metric":"重开后读出的旧数据","unit":"B","runs":[{"label":"主线","value":2,"expected":0,"steps":[["第一轮接收","OLD","测试程序向 Zephyr 的硬件流控串口后端投递三个字节。"],["应用仅读一字节","取出 O","队列中的描述符已取出。未读的 LD 留在当前接收事件里。"],["正常关闭","队列 0 项","驱动已交还缓冲区，但当前事件还指向 2 个未读字节。"],["重新打开","半读事件仍在","队列已经为空。只处理队列，仍然会保留上一次读到一半的事件。"],["第二轮只送 NEW","LDNEW","应用先读出上次的 LD，再读到这一轮的 NEW。"]],"note":"另一组在关闭前完全不读，重开后读到 OLDNEW，读完再关闭仍有 0 个缓冲引用。"},{"label":"直接清队列","value":2,"expected":0,"steps":[["第一轮接收","OLD","测试程序向 Zephyr 的硬件流控串口后端投递三个字节。"],["应用仅读一字节","取出 O","队列中的描述符已取出。未读的 LD 留在当前接收事件里。"],["正常关闭","队列 0 项","驱动已交还缓冲区，但当前事件还指向 2 个未读字节。"],["重新打开","半读事件仍在","队列已经为空。只处理队列，仍然会保留上一次读到一半的事件。"],["第二轮只送 NEW","LDNEW","应用先读出上次的 LD，再读到这一轮的 NEW。"]],"note":"另一组在关闭前完全不读，重开后读到 NEW，读完再关闭仍有 1 个缓冲引用。"},{"label":"逐项释放队列","value":2,"expected":0,"steps":[["第一轮接收","OLD","测试程序向 Zephyr 的硬件流控串口后端投递三个字节。"],["应用仅读一字节","取出 O","队列中的描述符已取出。未读的 LD 留在当前接收事件里。"],["正常关闭","队列 0 项","驱动已交还缓冲区，但当前事件还指向 2 个未读字节。"],["重新打开","半读事件仍在","队列已经为空。只处理队列，仍然会保留上一次读到一半的事件。"],["第二轮只送 NEW","LDNEW","应用先读出上次的 LD，再读到这一轮的 NEW。"]],"note":"另一组在关闭前完全不读，重开后读到 NEW，读完再关闭仍有 0 个缓冲引用。"},{"label":"本地候选","value":0,"expected":0,"steps":[["第一轮接收","OLD","测试程序向 Zephyr 的硬件流控串口后端投递三个字节。"],["应用仅读一字节","取出 O","队列中的描述符已取出。未读的 LD 留在当前接收事件里。"],["正常关闭","队列 0 项","驱动已交还缓冲区，但当前事件还指向 2 个未读字节。"],["重新打开","释放半读事件","分配新缓冲区前，释放上次读取未完成的事件及排队事件的引用。"],["第二轮只送 NEW","NEW","本轮读出的字节与输入完全相同。"]],"note":"另一组在关闭前完全不读，重开后读到 NEW，读完再关闭仍有 0 个缓冲引用。"}],"setup":"主机执行固定提交的 Zephyr Modem Pipe 和异步 UART 硬件流控接收代码。构造两轮正常收发，关闭完成后再打开。旧数据和新数据分别使用 OLD 和 NEW。","conclusion":"按每次打开只交付本轮数据的目标，本地候选还需释放半读事件。未测并发关闭或实板时序，未复现原帖另述的 NXP 硬件现象。"}]</script>
+<script>
+'use strict';
+const embedded = window.self !== window.top;
+if (embedded) document.body.classList.add('embedded');
+const get = id => document.getElementById(id);
+const cases = JSON.parse(get('records').textContent);
+const candidates = new Set(['c5', 'zephyrpipe']);
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function select(id, index) {
+  Array.from(get(id).children).forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+}
+const pad = n => String(n).padStart(2, '0');
+let steps, current;
+function showStep(index) {
+  if (index < 0 || index >= steps.length) return;
+  current = index;
+  select('steps', index);
+  get('counter').textContent = pad(index + 1) + ' / ' + pad(steps.length);
+  get('explanation').textContent = steps[index][2];
+  get('prev').disabled = index === 0;
+  get('next').disabled = index === steps.length - 1;
+}
+get('prev').onclick = () => showStep(current - 1);
+get('next').onclick = () => showStep(current + 1);
+function showRun(item, index) {
+  const run = item.runs[index];
+  select('runs', index);
+  get('path').textContent = run.label;
+  get('note').textContent = run.note;
+  steps = run.steps;
+  get('steps').replaceChildren(...steps.map(([name, value], i) => {
+    const button = node('button');
+    button.append(node('b', pad(i + 1)), node('span', name), node('code', value));
+    button.onclick = () => showStep(i);
+    return button;
+  }));
+  showStep(0);
+}
+function showCase(index) {
+  const item = cases[index];
+  select('cases', index);
+  get('position').textContent = pad(index + 1) + ' / ' + pad(cases.length);
+  const candidate = candidates.has(item.id);
+  get('status').textContent = candidate ? '开放报告 · 本地候选修复' : '已有对照';
+  get('status').classList.toggle('candidate', candidate);
+  // Prefer the pause between Chinese clauses, even when a longer clause needs to wrap.
+  const clauses = item.title.match(/[^，。？！]+[，。？！]*|[，。？！]+/gu) || [];
+  get('title').replaceChildren(...clauses.map(part => node('span', part)));
+  for (const key of ['summary','metric','setup','conclusion']) get(key).textContent = item[key];
+  get('issue').href = item.url;
+  const [, kind, number] = item.url.match(/\/(issues|pull)\/(\d+)\/?(?:#[\w-]+)?$/);
+  get('issue').textContent = (kind === 'pull' ? '查看 PR #' : '查看原帖 #') + number + ' ↗';
+  const peak = Math.max(1, ...item.runs.flatMap(r => [r.value, r.expected]));
+  get('runs').replaceChildren(...item.runs.map((run, i) => {
+    const button = node('button');
+    const match = run.value === run.expected;
+    const state = match ? 'match' : 'miss';
+    const heading = node('span', undefined, 'row');
+    heading.append(node('b', run.label), node('small', match ? '符合预期' : '偏离预期', state));
+    const result = node('span', undefined, 'row');
+    result.append(node('strong', run.value + ' ' + item.unit, state),
+                  node('small', '预期 ' + run.expected + ' ' + item.unit));
+    const bar = node('span', undefined, 'track ' + state);
+    const fill = node('i');
+    fill.style.width = (run.value * 100 / peak) + '%';
+    bar.append(fill);
+    bar.setAttribute('aria-hidden', 'true');
+    button.append(heading, result, bar);
+    button.onclick = () => showRun(item, i);
+    return button;
+  }));
+  showRun(item, 0);
+}
+const topics = new Map([
+  ['h7', '接收长度'], ['f4', '空闲通知'], ['majerle', '零长度调用'],
+  ['betaflight', '发送余量'], ['zephyr', '重启接收'], ['rtthread', '首包计数'],
+  ['c5', '回调重启'], ['zephyrpipe', '重开残留']
+]);
+get('cases').dataset.count = cases.length;
+get('cases').replaceChildren(...cases.map((item, i) => {
+  const button = node('button');
+  const name = item.project.replace(/\s*·?\s*#\d+\s*$/, '');
+  button.append(node('b', name), node('small', topics.get(item.id) || item.metric));
+  button.title = item.title;
+  button.dataset.case = item.id;
+  button.setAttribute('aria-label', item.project + '，' + (topics.get(item.id) || item.metric) +
+                      (candidates.has(item.id) ? '，开放报告，本地候选修复' : '，已有对照'));
+  button.onclick = () => {
+    if (!embedded && location.hash !== '#' + item.id) location.hash = item.id;
+    else showCase(i);
+  };
+  return button;
+}));
+get('cases').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const buttons = get('cases').children;
+  const index = Array.from(buttons).indexOf(event.target);
+  if (index < 0) return;
+  let next;
+  switch (event.key) {
+    case 'ArrowLeft': next = (index + buttons.length - 1) % buttons.length; break;
+    case 'ArrowRight': next = (index + 1) % buttons.length; break;
+    case 'Home': next = 0; break;
+    case 'End': next = buttons.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  buttons[next].focus();
+  buttons[next].click();
+});
+function route() {
+  const active = cases.findIndex(c => c.id === location.hash.slice(1));
+  const full = cases.length === topics.size && cases.every(c => topics.has(c.id));
+  const first = cases.findIndex(c => c.id === (full ? 'c5' : 'h7'));
+  showCase(active < 0 ? Math.max(first, 0) : active);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

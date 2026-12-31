@@ -1,0 +1,46 @@
+name: "Bug report · 故障复现"
+description: "Report a receiver, replay or integration problem with a small input."
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Chinese or English is welcome. For a private report see SECURITY.md.
+        请使用合成或已脱敏输入。不要公开产品数据、密钥、设备序号或安全问题详情。
+  - type: input
+    id: revision
+    attributes:
+      label: "Version or commit · 版本或提交"
+      placeholder: "Tag or short commit ID"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Where did it happen? · 复现环境"
+      options:
+        - "Offline replay or CLI · 离线回放"
+        - "Native C model · 主机模型"
+        - "Cross-build or QEMU · 交叉编译或仿真"
+        - "Hardware · 实板"
+        - "Other · 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Minimal steps · 最小复现步骤"
+      description: "Commands, example name or small synthetic trace. 请给出命令、样例名或最小合成记录。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Expected and observed · 期望与实际结果"
+      description: "Include the first differing event or byte if known. 如已定位，请标出首个不同的事件或字节。"
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Setup · 配置"
+      description: "OS, Python and compiler. On hardware, include MCU, baud, DMA ring size, FIFO capacity, HAL and kernel version. 软件版本和相关硬件配置。"

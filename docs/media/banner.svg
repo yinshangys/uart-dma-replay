@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="244" viewBox="0 0 1120 244" role="img" aria-labelledby="title desc">
+<title id="title">UART DMA Replay</title>
+<desc id="desc">STM32 circular DMA capture and replay. Seventeen IRQ admissions on the F407 are compared in order. Five batches were rejected by the smaller queue.</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.mono{font-family:Consolas,"Liberation Mono",monospace}</style>
+<rect x="0" y="0" width="1120" height="244" rx="0" fill="#0a2431"/>
+<defs><pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#214351"/></pattern></defs>
+<rect x="590" y="0" width="530" height="244" rx="0" fill="url(#mesh)"/>
+<path d="M463 29H607L645 67H693" stroke="#22515e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="693" cy="67" r="3" fill="#2c7073"/>
+<path d="M546 211H661L695 177H746" stroke="#22515e" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="746" cy="177" r="3" fill="#2c7073"/>
+<path d="M46 133a46 46 0 1 0 0 -46" stroke="#71e6bd" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 97l22 -5 -14 -17z" fill="#71e6bd"/>
+<path d="M36 121h21V99h17v22h15V99h15v22h13" stroke="#eefbfa" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="159" y="62" font-size="17" fill="#95dbf2" font-weight="700" text-anchor="start" letter-spacing="1.5" class="mono">STM32F103  /  STM32F407</text>
+<text x="156" y="129" font-size="59" fill="#ffffff" font-weight="700" text-anchor="start" letter-spacing="-2.1" class="text">UART DMA</text>
+<text x="479" y="129" font-size="59" fill="#71e6bd" font-weight="700" text-anchor="start" letter-spacing="-2.1" class="text">Replay</text>
+<text x="159" y="177" font-size="24" fill="#c9dfe5" font-weight="400" text-anchor="start" letter-spacing="0" class="text">Trace a missing byte back to its interrupt.</text>
+<text x="794" y="63" font-size="15" fill="#95dbf2" font-weight="700" text-anchor="end" letter-spacing="1.2" class="mono">FIFO</text>
+<text x="816" y="63" font-size="15" fill="#95dbf2" font-weight="700" text-anchor="start" letter-spacing="1.1" class="mono">17 RX INTERRUPTS</text>
+<text x="794" y="105" font-size="18" fill="#e7f6f6" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">512</text>
+<rect x="816" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="831" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="846" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="861" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="876" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="891" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="906" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="921" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="936" y="85" width="10" height="30" rx="2" fill="#ffbb78"/>
+<rect x="951" y="85" width="10" height="30" rx="2" fill="#ffbb78"/>
+<rect x="966" y="85" width="10" height="30" rx="2" fill="#ffbb78"/>
+<rect x="981" y="85" width="10" height="30" rx="2" fill="#ffbb78"/>
+<rect x="996" y="85" width="10" height="30" rx="2" fill="#ffbb78"/>
+<rect x="1011" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1026" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1041" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1056" y="85" width="10" height="30" rx="2" fill="#71e6bd"/>
+<text x="794" y="152" font-size="18" fill="#e7f6f6" font-weight="700" text-anchor="end" letter-spacing="0" class="mono">1024</text>
+<rect x="816" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="831" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="846" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="861" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="876" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="891" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="906" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="921" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="936" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="951" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="966" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="981" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="996" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1011" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1026" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1041" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="1056" y="132" width="10" height="30" rx="2" fill="#71e6bd"/>
+<rect x="753" y="191" width="9" height="9" rx="1" fill="#71e6bd"/>
+<text x="770" y="201" font-size="15" fill="#71e6bd" font-weight="700" text-anchor="start" letter-spacing="0.5" class="mono">ADMITTED</text>
+<rect x="883" y="191" width="9" height="9" rx="1" fill="#ffbb78"/>
+<text x="900" y="201" font-size="15" fill="#ffbb78" font-weight="700" text-anchor="start" letter-spacing="0.5" class="mono">REJECTED  /  320 B</text>
+</svg>

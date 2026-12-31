@@ -1,0 +1,321 @@
+{
+  "schema": "uart-dma/f4-34/v1",
+  "issue": "https://github.com/STMicroelectronics/stm32f4xx-hal-driver/issues/34",
+  "ring": 256,
+  "path": "Src/stm32f4xx_hal_uart.c",
+  "revisions": {
+    "before": {
+      "commit": "5319671fc6a52a3b58bf6895b602e7332f396c0a",
+      "sha256": "9345937fcdd9e706e9b93a0f896153da36c886e6b5b0b5f08aa4ed2cfc0be4ab"
+    },
+    "after": {
+      "commit": "d680610c28f1347003f56cc3eaa625c563cdbda0",
+      "sha256": "d88afb4b374a849dc9cc2652c494f1ed821c0d39662945ec0cdb8ab0d9bff819"
+    }
+  },
+  "cases": [
+    {
+      "bursts": [
+        128,
+        127
+      ],
+      "before": {
+        "trace": {
+          "schema": "uart-dma/v1",
+          "name": "F4 #34 / 255 B",
+          "ring": 256,
+          "tx": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfe",
+          "events": [
+            {
+              "at": 128,
+              "irq": "HT",
+              "pos": 128,
+              "out": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+            },
+            {
+              "at": 128,
+              "irq": "IDLE",
+              "pos": 128,
+              "out": ""
+            },
+            {
+              "at": 255,
+              "irq": "IDLE",
+              "pos": 255,
+              "out": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfe"
+            }
+          ],
+          "source": "F4 #34 before / HAL 5319671 / synthetic NDTR",
+          "adapter": "receiver.c",
+          "bursts": [
+            128,
+            127
+          ],
+          "delay": 0,
+          "ht_delay": 0,
+          "result": {
+            "kind": "pass",
+            "offset": null,
+            "received": 255
+          }
+        },
+        "missing_idle": []
+      },
+      "after": {
+        "trace": {
+          "schema": "uart-dma/v1",
+          "name": "F4 #34 / 255 B",
+          "ring": 256,
+          "tx": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfe",
+          "events": [
+            {
+              "at": 128,
+              "irq": "HT",
+              "pos": 128,
+              "out": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+            },
+            {
+              "at": 128,
+              "irq": "IDLE",
+              "pos": 128,
+              "out": ""
+            },
+            {
+              "at": 255,
+              "irq": "IDLE",
+              "pos": 255,
+              "out": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfe"
+            }
+          ],
+          "source": "F4 #34 after / HAL d680610 / synthetic NDTR",
+          "adapter": "receiver.c",
+          "bursts": [
+            128,
+            127
+          ],
+          "delay": 0,
+          "ht_delay": 0,
+          "result": {
+            "kind": "pass",
+            "offset": null,
+            "received": 255
+          }
+        },
+        "missing_idle": []
+      }
+    },
+    {
+      "bursts": [
+        128,
+        128
+      ],
+      "before": {
+        "trace": {
+          "schema": "uart-dma/v1",
+          "name": "F4 #34 / 256 B",
+          "ring": 256,
+          "tx": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+          "events": [
+            {
+              "at": 128,
+              "irq": "HT",
+              "pos": 128,
+              "out": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+            },
+            {
+              "at": 128,
+              "irq": "IDLE",
+              "pos": 128,
+              "out": ""
+            },
+            {
+              "at": 256,
+              "irq": "TC",
+              "pos": 256,
+              "out": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+            }
+          ],
+          "source": "F4 #34 before / HAL 5319671 / synthetic NDTR",
+          "adapter": "receiver.c",
+          "bursts": [
+            128,
+            128
+          ],
+          "delay": 0,
+          "ht_delay": 0,
+          "result": {
+            "kind": "pass",
+            "offset": null,
+            "received": 256
+          }
+        },
+        "missing_idle": [
+          256
+        ]
+      },
+      "after": {
+        "trace": {
+          "schema": "uart-dma/v1",
+          "name": "F4 #34 / 256 B",
+          "ring": 256,
+          "tx": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+          "events": [
+            {
+              "at": 128,
+              "irq": "HT",
+              "pos": 128,
+              "out": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+            },
+            {
+              "at": 128,
+              "irq": "IDLE",
+              "pos": 128,
+              "out": ""
+            },
+            {
+              "at": 256,
+              "irq": "TC",
+              "pos": 256,
+              "out": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+            },
+            {
+              "at": 256,
+              "irq": "IDLE",
+              "pos": 256,
+              "out": ""
+            }
+          ],
+          "source": "F4 #34 after / HAL d680610 / synthetic NDTR",
+          "adapter": "receiver.c",
+          "bursts": [
+            128,
+            128
+          ],
+          "delay": 0,
+          "ht_delay": 0,
+          "result": {
+            "kind": "pass",
+            "offset": null,
+            "received": 256
+          }
+        },
+        "missing_idle": []
+      }
+    },
+    {
+      "bursts": [
+        128,
+        129
+      ],
+      "before": {
+        "trace": {
+          "schema": "uart-dma/v1",
+          "name": "F4 #34 / 257 B",
+          "ring": 256,
+          "tx": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffff",
+          "events": [
+            {
+              "at": 128,
+              "irq": "HT",
+              "pos": 128,
+              "out": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+            },
+            {
+              "at": 128,
+              "irq": "IDLE",
+              "pos": 128,
+              "out": ""
+            },
+            {
+              "at": 256,
+              "irq": "TC",
+              "pos": 256,
+              "out": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+            },
+            {
+              "at": 257,
+              "irq": "IDLE",
+              "pos": 1,
+              "out": "ff"
+            }
+          ],
+          "source": "F4 #34 before / HAL 5319671 / synthetic NDTR",
+          "adapter": "receiver.c",
+          "bursts": [
+            128,
+            129
+          ],
+          "delay": 0,
+          "ht_delay": 0,
+          "result": {
+            "kind": "pass",
+            "offset": null,
+            "received": 257
+          }
+        },
+        "missing_idle": []
+      },
+      "after": {
+        "trace": {
+          "schema": "uart-dma/v1",
+          "name": "F4 #34 / 257 B",
+          "ring": 256,
+          "tx": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeffff",
+          "events": [
+            {
+              "at": 128,
+              "irq": "HT",
+              "pos": 128,
+              "out": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f"
+            },
+            {
+              "at": 128,
+              "irq": "IDLE",
+              "pos": 128,
+              "out": ""
+            },
+            {
+              "at": 256,
+              "irq": "TC",
+              "pos": 256,
+              "out": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+            },
+            {
+              "at": 257,
+              "irq": "IDLE",
+              "pos": 1,
+              "out": "ff"
+            }
+          ],
+          "source": "F4 #34 after / HAL d680610 / synthetic NDTR",
+          "adapter": "receiver.c",
+          "bursts": [
+            128,
+            129
+          ],
+          "delay": 0,
+          "ht_delay": 0,
+          "result": {
+            "kind": "pass",
+            "offset": null,
+            "received": 257
+          }
+        },
+        "missing_idle": []
+      }
+    }
+  ],
+  "sweep_1_to_512": {
+    "before": {
+      "missing_idle": [
+        256,
+        512
+      ],
+      "wrong_bytes": []
+    },
+    "after": {
+      "missing_idle": [],
+      "wrong_bytes": []
+    }
+  }
+}

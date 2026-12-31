@@ -1,0 +1,42 @@
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:44)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+0
+adapter speed: 1000 kHz
+Info : STLINK V2J46S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.230279
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : clock speed 950 kHz
+Info : SWD DPIDR 0x2ba01477
+Info : [stm32f4x.cpu] Cortex-M4 r0p1 processor detected
+Info : [stm32f4x.cpu] target has 6 breakpoints, 4 watchpoints
+Info : [stm32f4x.cpu] Examination succeed
+Info : [stm32f4x.cpu] gdb port disabled
+0x100f6413
+0xe0042000: 100f6413 
+0xe000ed00: 410fc241 
+0x1fff7a22: 0400 
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x080008bc msp: 0x20020000
+12140 bytes written at address 0x20000000
+downloaded 12140 bytes in 0.121116s (97.885 KiB/s)
+Warn : not enough working area available(requested 52)
+verified 12140 bytes in 0.111039s (106.769 KiB/s)
+dumped 12140 bytes in 0.111773s (106.067 KiB/s)
+xpsr (/32): 0x01000000
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x61000000 pc: 0x20000b72 psp: 0x20003628
+0x20008000: 41524455 00000001 00000002 00000100 00000000 00f42400 000f4240 00000010 
+0x20008020: 100f6413 00017e88 00000080 00000400 e67f2fb9 00000000 00000054 0001a42c 
+0x20008040: 00000060 00000060 00000004 00000050 000003e8 000b0200 00000002 00000007 
+0x20008060: 00000156 0000015a 00000000 00000001 00000001 669cb3f7 00000000 00000000 
+0xe000ed28: 00000000 00000000 00000000 
+dumped 97928 bytes in 1.185347s (80.679 KiB/s)
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+Info : Unable to match requested speed 2000 kHz, using 1800 kHz
+running
+shutdown command invoked

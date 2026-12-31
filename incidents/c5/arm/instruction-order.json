@@ -1,0 +1,274 @@
+[
+  {
+    "version": "current",
+    "check": 0,
+    "registered": 0,
+    "dma_compiled": 0,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5872,
+        "asm": "bl HAL_UART_RxCpltCallback"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #56]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 0,
+    "registered": 0,
+    "dma_compiled": 1,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5872,
+        "asm": "bl HAL_UART_RxCpltCallback"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #64]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 0,
+    "registered": 1,
+    "dma_compiled": 0,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5870,
+        "asm": "blx r3"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #56]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 0,
+    "registered": 1,
+    "dma_compiled": 1,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5870,
+        "asm": "blx r3"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #64]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 1,
+    "registered": 0,
+    "dma_compiled": 0,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5872,
+        "asm": "bl HAL_UART_RxCpltCallback"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #56]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 1,
+    "registered": 0,
+    "dma_compiled": 1,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5872,
+        "asm": "bl HAL_UART_RxCpltCallback"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #64]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 1,
+    "registered": 1,
+    "dma_compiled": 0,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5870,
+        "asm": "blx r3"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #56]"
+      }
+    ]
+  },
+  {
+    "version": "current",
+    "check": 1,
+    "registered": 1,
+    "dma_compiled": 1,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5870,
+        "asm": "blx r3"
+      },
+      {
+        "source_line": 5874,
+        "asm": "str r0, [r4, #64]"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 0,
+    "registered": 0,
+    "dma_compiled": 0,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #56]"
+      },
+      {
+        "source_line": 5873,
+        "asm": "b HAL_UART_RxCpltCallback"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 0,
+    "registered": 0,
+    "dma_compiled": 1,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #64]"
+      },
+      {
+        "source_line": 5873,
+        "asm": "b HAL_UART_RxCpltCallback"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 0,
+    "registered": 1,
+    "dma_compiled": 0,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #56]"
+      },
+      {
+        "source_line": 5871,
+        "asm": "bx r3"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 0,
+    "registered": 1,
+    "dma_compiled": 1,
+    "receive_it_ldrex": false,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #64]"
+      },
+      {
+        "source_line": 5871,
+        "asm": "bx r3"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 1,
+    "registered": 0,
+    "dma_compiled": 0,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #56]"
+      },
+      {
+        "source_line": 5873,
+        "asm": "b HAL_UART_RxCpltCallback"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 1,
+    "registered": 0,
+    "dma_compiled": 1,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #64]"
+      },
+      {
+        "source_line": 5873,
+        "asm": "b HAL_UART_RxCpltCallback"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 1,
+    "registered": 1,
+    "dma_compiled": 0,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #56]"
+      },
+      {
+        "source_line": 5871,
+        "asm": "bx r3"
+      }
+    ]
+  },
+  {
+    "version": "rearm",
+    "check": 1,
+    "registered": 1,
+    "dma_compiled": 1,
+    "receive_it_ldrex": true,
+    "ordered": [
+      {
+        "source_line": 5868,
+        "asm": "str r3, [r0, #64]"
+      },
+      {
+        "source_line": 5871,
+        "asm": "bx r3"
+      }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "schema": "uart-dma/v1",
+  "name": "应用错误 · 两段短消息重复交付",
+  "ring": 128,
+  "tx": "135c",
+  "events": [
+    {
+      "at": 1,
+      "irq": "IDLE",
+      "pos": 1,
+      "out": "13"
+    },
+    {
+      "at": 2,
+      "irq": "IDLE",
+      "pos": 2,
+      "out": "135c"
+    }
+  ],
+  "source": "model",
+  "adapter": "bad_idle.c",
+  "bursts": [
+    1,
+    1
+  ],
+  "delay": 0,
+  "ht_delay": 0,
+  "result": {
+    "kind": "mismatch",
+    "offset": 1,
+    "received": 3
+  }
+}

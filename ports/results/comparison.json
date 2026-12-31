@@ -1,0 +1,704 @@
+{
+  "cube-0-paired": {
+    "schema": "uart-dma/v1",
+    "name": "cube · DMA 先处理 · F4",
+    "ring": 20,
+    "tx": "135ca5ee3780c9125ba4ed",
+    "events": [
+      {
+        "at": 11,
+        "irq": "HT",
+        "pos": 10,
+        "out": "135ca5ee3780c9125ba4"
+      },
+      {
+        "at": 11,
+        "irq": "IDLE",
+        "pos": 11,
+        "out": "ed"
+      }
+    ],
+    "source": "DMA 先处理 · F4",
+    "adapter": "cube",
+    "bursts": [
+      11
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 11
+    },
+    "port_policy": "paired"
+  },
+  "cube-0-idle-first": {
+    "schema": "uart-dma/v1",
+    "name": "cube · 假设 IDLE 先处理 · F4",
+    "ring": 20,
+    "tx": "135ca5ee3780c9125ba4ed",
+    "events": [
+      {
+        "at": 11,
+        "irq": "IDLE",
+        "pos": 11,
+        "out": "135ca5ee3780c9125ba4ed"
+      },
+      {
+        "at": 11,
+        "irq": "HT",
+        "pos": 10,
+        "out": "000000000000000000135ca5ee3780c9125ba4"
+      }
+    ],
+    "source": "假设 IDLE 先处理 · F4",
+    "adapter": "cube",
+    "bursts": [
+      11
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "extra",
+      "offset": 11,
+      "received": 30
+    },
+    "port_policy": "idle-first"
+  },
+  "cube-0-live-counter": {
+    "schema": "uart-dma/v1",
+    "name": "cube · IDLE 优先 · 按实时计数取位置 · F4",
+    "ring": 20,
+    "tx": "135ca5ee3780c9125ba4ed",
+    "events": [
+      {
+        "at": 11,
+        "irq": "IDLE",
+        "pos": 11,
+        "out": "135ca5ee3780c9125ba4ed"
+      },
+      {
+        "at": 11,
+        "irq": "HT",
+        "pos": 11,
+        "out": ""
+      }
+    ],
+    "source": "IDLE 优先 · 按实时计数取位置 · F4",
+    "adapter": "cube",
+    "bursts": [
+      11
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 11
+    },
+    "port_policy": "live-counter"
+  },
+  "cube-1-paired": {
+    "schema": "uart-dma/v1",
+    "name": "cube · DMA 先处理 · F4",
+    "ring": 20,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357e155ea7f03982cb145da6ef",
+    "events": [
+      {
+        "at": 11,
+        "irq": "HT",
+        "pos": 10,
+        "out": "135ca5ee3780c9125ba4"
+      },
+      {
+        "at": 20,
+        "irq": "TC",
+        "pos": 20,
+        "out": "ed367fc8115aa3ec357e"
+      },
+      {
+        "at": 31,
+        "irq": "HT",
+        "pos": 10,
+        "out": "155ea7f03982cb145da6"
+      },
+      {
+        "at": 31,
+        "irq": "IDLE",
+        "pos": 11,
+        "out": "ef"
+      }
+    ],
+    "source": "DMA 先处理 · F4",
+    "adapter": "cube",
+    "bursts": [
+      31
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 31
+    },
+    "port_policy": "paired"
+  },
+  "cube-1-idle-first": {
+    "schema": "uart-dma/v1",
+    "name": "cube · 假设 IDLE 先处理 · F4",
+    "ring": 20,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357e155ea7f03982cb145da6ef",
+    "events": [
+      {
+        "at": 11,
+        "irq": "HT",
+        "pos": 10,
+        "out": "135ca5ee3780c9125ba4"
+      },
+      {
+        "at": 20,
+        "irq": "TC",
+        "pos": 20,
+        "out": "ed367fc8115aa3ec357e"
+      },
+      {
+        "at": 31,
+        "irq": "IDLE",
+        "pos": 11,
+        "out": "155ea7f03982cb145da6ef"
+      },
+      {
+        "at": 31,
+        "irq": "HT",
+        "pos": 10,
+        "out": "367fc8115aa3ec357e155ea7f03982cb145da6"
+      }
+    ],
+    "source": "假设 IDLE 先处理 · F4",
+    "adapter": "cube",
+    "bursts": [
+      31
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "extra",
+      "offset": 31,
+      "received": 50
+    },
+    "port_policy": "idle-first"
+  },
+  "cube-1-live-counter": {
+    "schema": "uart-dma/v1",
+    "name": "cube · IDLE 优先 · 按实时计数取位置 · F4",
+    "ring": 20,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357e155ea7f03982cb145da6ef",
+    "events": [
+      {
+        "at": 11,
+        "irq": "HT",
+        "pos": 11,
+        "out": "135ca5ee3780c9125ba4ed"
+      },
+      {
+        "at": 20,
+        "irq": "TC",
+        "pos": 20,
+        "out": "367fc8115aa3ec357e"
+      },
+      {
+        "at": 31,
+        "irq": "IDLE",
+        "pos": 11,
+        "out": "155ea7f03982cb145da6ef"
+      },
+      {
+        "at": 31,
+        "irq": "HT",
+        "pos": 11,
+        "out": ""
+      }
+    ],
+    "source": "IDLE 优先 · 按实时计数取位置 · F4",
+    "adapter": "cube",
+    "bursts": [
+      31
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 31
+    },
+    "port_policy": "live-counter"
+  },
+  "majerle-0-paired": {
+    "schema": "uart-dma/v1",
+    "name": "majerle · DMA 先处理 · LL",
+    "ring": 64,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33",
+    "events": [
+      {
+        "at": 33,
+        "irq": "HT",
+        "pos": 33,
+        "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"
+      },
+      {
+        "at": 33,
+        "irq": "IDLE",
+        "pos": 33,
+        "out": ""
+      }
+    ],
+    "source": "DMA 先处理 · LL",
+    "adapter": "majerle",
+    "bursts": [
+      33
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 33
+    },
+    "port_policy": "paired"
+  },
+  "majerle-0-idle-first": {
+    "schema": "uart-dma/v1",
+    "name": "majerle · 假设 IDLE 先处理 · LL",
+    "ring": 64,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33",
+    "events": [
+      {
+        "at": 33,
+        "irq": "IDLE",
+        "pos": 33,
+        "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"
+      },
+      {
+        "at": 33,
+        "irq": "HT",
+        "pos": 33,
+        "out": ""
+      }
+    ],
+    "source": "假设 IDLE 先处理 · LL",
+    "adapter": "majerle",
+    "bursts": [
+      33
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 33
+    },
+    "port_policy": "idle-first"
+  },
+  "majerle-0-live-counter": {
+    "schema": "uart-dma/v1",
+    "name": "majerle · IDLE 优先 · 按实时计数取位置 · LL",
+    "ring": 64,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33",
+    "events": [
+      {
+        "at": 33,
+        "irq": "IDLE",
+        "pos": 33,
+        "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"
+      },
+      {
+        "at": 33,
+        "irq": "HT",
+        "pos": 33,
+        "out": ""
+      }
+    ],
+    "source": "IDLE 优先 · 按实时计数取位置 · LL",
+    "adapter": "majerle",
+    "bursts": [
+      33
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 33
+    },
+    "port_policy": "live-counter"
+  },
+  "majerle-1-paired": {
+    "schema": "uart-dma/v1",
+    "name": "majerle · DMA 先处理 · LL",
+    "ring": 64,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35",
+    "events": [
+      {
+        "at": 33,
+        "irq": "HT",
+        "pos": 33,
+        "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"
+      },
+      {
+        "at": 64,
+        "irq": "TC",
+        "pos": 64,
+        "out": "7cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"
+      },
+      {
+        "at": 97,
+        "irq": "HT",
+        "pos": 33,
+        "out": "155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35"
+      },
+      {
+        "at": 97,
+        "irq": "IDLE",
+        "pos": 33,
+        "out": ""
+      }
+    ],
+    "source": "DMA 先处理 · LL",
+    "adapter": "majerle",
+    "bursts": [
+      97
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 97
+    },
+    "port_policy": "paired"
+  },
+  "majerle-1-idle-first": {
+    "schema": "uart-dma/v1",
+    "name": "majerle · 假设 IDLE 先处理 · LL",
+    "ring": 64,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35",
+    "events": [
+      {
+        "at": 33,
+        "irq": "HT",
+        "pos": 33,
+        "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"
+      },
+      {
+        "at": 64,
+        "irq": "TC",
+        "pos": 64,
+        "out": "7cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"
+      },
+      {
+        "at": 97,
+        "irq": "IDLE",
+        "pos": 33,
+        "out": "155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35"
+      },
+      {
+        "at": 97,
+        "irq": "HT",
+        "pos": 33,
+        "out": ""
+      }
+    ],
+    "source": "假设 IDLE 先处理 · LL",
+    "adapter": "majerle",
+    "bursts": [
+      97
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 97
+    },
+    "port_policy": "idle-first"
+  },
+  "majerle-1-live-counter": {
+    "schema": "uart-dma/v1",
+    "name": "majerle · IDLE 优先 · 按实时计数取位置 · LL",
+    "ring": 64,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea337cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35",
+    "events": [
+      {
+        "at": 33,
+        "irq": "HT",
+        "pos": 33,
+        "out": "135ca5ee3780c9125ba4ed367fc8115aa3ec357ec71059a2eb347dc60f58a1ea33"
+      },
+      {
+        "at": 64,
+        "irq": "TC",
+        "pos": 64,
+        "out": "7cc50e57a0e9327bc40d569fe8317ac30c559ee73079c20b549de62f78c10a"
+      },
+      {
+        "at": 97,
+        "irq": "IDLE",
+        "pos": 33,
+        "out": "155ea7f03982cb145da6ef3881ca135ca5ee3780c9125ba4ed367fc8115aa3ec35"
+      },
+      {
+        "at": 97,
+        "irq": "HT",
+        "pos": 33,
+        "out": ""
+      }
+    ],
+    "source": "IDLE 优先 · 按实时计数取位置 · LL",
+    "adapter": "majerle",
+    "bursts": [
+      97
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 97
+    },
+    "port_policy": "live-counter"
+  },
+  "g071-0-paired": {
+    "schema": "uart-dma/v1",
+    "name": "g071 · DMA 先处理 · G0",
+    "ring": 16,
+    "tx": "135ca5ee3780c9125b",
+    "events": [
+      {
+        "at": 9,
+        "irq": "HT",
+        "pos": 8,
+        "out": "135ca5ee3780c912"
+      },
+      {
+        "at": 9,
+        "irq": "IDLE",
+        "pos": 9,
+        "out": "5b"
+      }
+    ],
+    "source": "DMA 先处理 · G0",
+    "adapter": "g071",
+    "bursts": [
+      9
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 9
+    },
+    "port_policy": "paired"
+  },
+  "g071-0-idle-first": {
+    "schema": "uart-dma/v1",
+    "name": "g071 · 假设 IDLE 先处理 · G0",
+    "ring": 16,
+    "tx": "135ca5ee3780c9125b",
+    "events": [
+      {
+        "at": 9,
+        "irq": "IDLE",
+        "pos": 9,
+        "out": "135ca5ee3780c9125b"
+      },
+      {
+        "at": 9,
+        "irq": "HT",
+        "pos": 8,
+        "out": "00000000000000135ca5ee3780c912"
+      }
+    ],
+    "source": "假设 IDLE 先处理 · G0",
+    "adapter": "g071",
+    "bursts": [
+      9
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "extra",
+      "offset": 9,
+      "received": 24
+    },
+    "port_policy": "idle-first"
+  },
+  "g071-0-live-counter": {
+    "schema": "uart-dma/v1",
+    "name": "g071 · IDLE 优先 · 按实时计数取位置 · G0",
+    "ring": 16,
+    "tx": "135ca5ee3780c9125b",
+    "events": [
+      {
+        "at": 9,
+        "irq": "IDLE",
+        "pos": 9,
+        "out": "135ca5ee3780c9125b"
+      },
+      {
+        "at": 9,
+        "irq": "HT",
+        "pos": 9,
+        "out": ""
+      }
+    ],
+    "source": "IDLE 优先 · 按实时计数取位置 · G0",
+    "adapter": "g071",
+    "bursts": [
+      9
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 9
+    },
+    "port_policy": "live-counter"
+  },
+  "g071-1-paired": {
+    "schema": "uart-dma/v1",
+    "name": "g071 · DMA 先处理 · G0",
+    "ring": 16,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115a155ea7f03982cb145d",
+    "events": [
+      {
+        "at": 9,
+        "irq": "HT",
+        "pos": 8,
+        "out": "135ca5ee3780c912"
+      },
+      {
+        "at": 16,
+        "irq": "TC",
+        "pos": 16,
+        "out": "5ba4ed367fc8115a"
+      },
+      {
+        "at": 25,
+        "irq": "HT",
+        "pos": 8,
+        "out": "155ea7f03982cb14"
+      },
+      {
+        "at": 25,
+        "irq": "IDLE",
+        "pos": 9,
+        "out": "5d"
+      }
+    ],
+    "source": "DMA 先处理 · G0",
+    "adapter": "g071",
+    "bursts": [
+      25
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 25
+    },
+    "port_policy": "paired"
+  },
+  "g071-1-idle-first": {
+    "schema": "uart-dma/v1",
+    "name": "g071 · 假设 IDLE 先处理 · G0",
+    "ring": 16,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115a155ea7f03982cb145d",
+    "events": [
+      {
+        "at": 9,
+        "irq": "HT",
+        "pos": 8,
+        "out": "135ca5ee3780c912"
+      },
+      {
+        "at": 16,
+        "irq": "TC",
+        "pos": 16,
+        "out": "5ba4ed367fc8115a"
+      },
+      {
+        "at": 25,
+        "irq": "IDLE",
+        "pos": 9,
+        "out": "155ea7f03982cb145d"
+      },
+      {
+        "at": 25,
+        "irq": "HT",
+        "pos": 8,
+        "out": "a4ed367fc8115a155ea7f03982cb14"
+      }
+    ],
+    "source": "假设 IDLE 先处理 · G0",
+    "adapter": "g071",
+    "bursts": [
+      25
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "extra",
+      "offset": 25,
+      "received": 40
+    },
+    "port_policy": "idle-first"
+  },
+  "g071-1-live-counter": {
+    "schema": "uart-dma/v1",
+    "name": "g071 · IDLE 优先 · 按实时计数取位置 · G0",
+    "ring": 16,
+    "tx": "135ca5ee3780c9125ba4ed367fc8115a155ea7f03982cb145d",
+    "events": [
+      {
+        "at": 9,
+        "irq": "HT",
+        "pos": 9,
+        "out": "135ca5ee3780c9125b"
+      },
+      {
+        "at": 16,
+        "irq": "TC",
+        "pos": 16,
+        "out": "a4ed367fc8115a"
+      },
+      {
+        "at": 25,
+        "irq": "IDLE",
+        "pos": 9,
+        "out": "155ea7f03982cb145d"
+      },
+      {
+        "at": 25,
+        "irq": "HT",
+        "pos": 9,
+        "out": ""
+      }
+    ],
+    "source": "IDLE 优先 · 按实时计数取位置 · G0",
+    "adapter": "g071",
+    "bursts": [
+      25
+    ],
+    "delay": 0,
+    "ht_delay": 1,
+    "result": {
+      "kind": "pass",
+      "offset": null,
+      "received": 25
+    },
+    "port_policy": "live-counter"
+  }
+}

@@ -1,0 +1,232 @@
+name: UART replay
+"on": [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  arm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install the cross compiler used for the captured images
+        run: |
+          python3 -m pip install --only-binary=:all: ziglang==0.13.0
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-arm
+      - name: Verify the bundled FreeRTOS source subset
+        working-directory: vendor/FreeRTOS-Kernel
+        run: sha256sum -c SHA256SUMS
+      - name: Recompile SRAM payloads and compare the archived bytes
+        run: |
+          export ARM_CC="$(python3 -c 'import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / "zig")') cc"
+          python3 rebuild.py
+          python3 footprint.py build --out build/footprint
+          python3 bench/f103/core/build.py --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.build timer --zig "${ARM_CC% cc}"
+          cmp build/f103-core/emulated_sram.bin bench/f103/data/core-r1/firmware.bin
+          cmp build/f103-timer/firmware.bin bench/f103/data/timer-r1/firmware.bin
+          python3 -m bench.f103.build uart --zig "${ARM_CC% cc}"
+          cmp build/f103-uart/firmware.bin bench/f103/data/uart-r1/firmware.bin
+          python3 -m bench.f103.capture uart-r1
+          python3 -m bench.f103.stream.build --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.stream.build --soak --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.stream.build --external --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.stream.build --edges --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.stream.build --idle --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.stream.build --endurance --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.idle.capture tail30
+          python3 -m bench.f103.endurance.capture --blocks 80
+          python3 -m bench.f103.cube.sdk --fetch
+          python3 -m bench.f103.cube.build --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.cube.build --hold --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.cube.footprint --zig "${ARM_CC% cc}"
+          python3 -m bench.f103.cube.capture checked-tail30-115200-r1
+          python3 -m bench.f103.cube.capture cursor-hold-1000000-r1
+          cmp build/f103-external/firmware.bin bench/f103/external/data/external-115200-32768-0-r1/firmware.bin
+          cmp build/f103-edges/firmware.bin bench/f103/external/edges/edges-1000000-4096-0-r1/firmware.bin
+          python3 -m bench.f103.stream.capture edges --baud 1000000 --nbytes 4096
+          python3 -m bench.f103.stream.capture external
+          python3 -m bench.f103.stream.capture local
+          python3 -m bench.f103.stream.capture local --baud 1000000 --nbytes 10747904
+      - name: Fetch pinned headers, compile both HAL adapters and exercise FreeRTOS in QEMU
+        run: |
+          ZIG="$(python3 -c 'import pathlib, ziglang; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
+          python3 firmware/integration/check_headers.py --fetch --zig "$ZIG" --qemu qemu-system-arm
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Check saved events without network access
+        run: |
+          python3 run.py
+          python3 -m incidents check --out build/public-offline
+          cmp build/public-offline/incidents.html incidents.html
+          python3 dma.py explain build/public-offline/f4-before.json --strict
+          rc=0
+          python3 -m incidents idle build/public-offline/f4-before.json --bursts 128,128 || rc=$?
+          test "$rc" -eq 1
+          python3 -m incidents idle build/public-offline/f4-after.json --bursts 128,128
+          rc=0
+          python3 -m incidents tx build/public-offline/tx-before.json || rc=$?
+          test "$rc" -eq 1
+          python3 -m incidents tx build/public-offline/tx-after.json
+          for sample in reset busy; do
+            rc=0
+            python3 -m incidents rearm "build/public-offline/rearm-${sample}.json" || rc=$?
+            test "$rc" -eq 1
+          done
+          python3 -m incidents rearm build/public-offline/rearm-proposal.json
+          python3 -m incidents check --case zephyr --out build/zephyr-only
+          python3 portcheck.py check
+          python3 board.py check
+          cmp build/board/check/replay.html replay.html
+          python3 bench/kw407a/audit.py
+          python3 board.py origins
+          python3 board.py results
+          cmp build/board/19200-r1/replay.html kw407a.html
+          python3 stress.py check
+          python3 bench/stream_audit.py
+          cmp build/stream/check/stress.html stress.html
+          python3 rtos.py check
+          python3 bench/rtos/audit.py
+          cmp build/rtos/check/index.html index.html
+          python3 gate.py check
+          python3 bench/rtos/gate_audit.py
+          python3 bench/rtos/gate_audit.py --monitor
+          cmp build/gate/check/gate.html gate.html
+          python3 lab.py check
+          python3 -m bench.f103.cube.replay --native --out build/hold
+          cmp build/hold/cursor.json samples/09-hold.json
+          python3 dma.py explain samples/09-hold.json --save build/hold/first.json
+          cmp build/hold/first.json build/hold/prefix.json
+          python3 dma.py replay build/hold/first.json --expect-same
+          python3 triage.py --all --out build/triage
+          python3 triage.py build/triage/traces.json --out build/replay2
+          cmp build/triage/report.json build/replay2/report.json
+          python3 tools/media.py --check
+          python3 -m incidents.zephyrpipe.lifecycle check
+          python3 -m incidents.zephyrpipe.viewer
+          cmp build/modem-pipe.html modem-pipe.html
+          python3 showcase.py
+          cmp build/lab/workbench.html workbench.html
+          python3 -m bench.f103.page
+          cmp build/lab/f103.html f103.html
+          python3 -m bench.f103.stream.page
+          cmp build/lab/continuous.html continuous.html
+          python3 -m bench.f103.external.page
+          cmp build/lab/external.html external.html
+          python3 bench/port_compare.py
+          python3 overview.py
+          cmp build/lab/overview.html overview.html
+          python3 footprint.py check
+          python3 recovery.py check
+          cmp build/recovery/check/recovery.html recovery.html
+          python3 bench/rtos/recovery_audit.py
+          python3 sizing.py check --out build/sizing
+          python3 diagnose.py samples/04-rescue.json
+          "$CC" -std=c11 -Wall -Wextra -Werror -O2 firmware/test_rx_fifo.c -o build/test_rx_fifo
+          build/test_rx_fifo
+      - name: Host tests and stored regressions
+        run: python3 -m unittest discover -s tests -v
+      - name: Recorder, CSV interchange and reference receiver
+        run: |
+          "$CC" -std=c11 -Wall -Wextra -Werror -O2 firmware/trace_recorder.c firmware/test_recorder.c -o build/recorder
+          build/recorder
+          "$CC" -std=c11 -Wall -Wextra -Werror -O2 firmware/trace_recorder.c firmware/example_export.c -o build/export
+          build/export > build/record.csv
+          cmp build/record.csv samples/delayed.csv
+          python3 dma.py import-csv build/record.csv --ring 8 --tx samples/sender.bin
+      - name: Check that the original failure can still be replayed
+        run: python3 dma.py replay samples/01-before.json --expect-same
+      - name: Reject a receiver that mistakes positions for byte counts
+        run: |
+          if python3 run.py --adapter examples/bad_length.c > bad.log; then
+            exit 1
+          fi
+          grep -q '^FAIL: inspect differing bytes' bad.log
+      - name: Rebuild pinned public examples with controls
+        run: |
+          python3 -m incidents run --out build/public-native
+          cmp build/public-native/incidents.html incidents.html
+          python3 -m incidents run --offline
+          python3 -m incidents.zephyrpipe.lifecycle run --offline --stress
+      - name: Rebuild and compare both upstream callback revisions
+        run: python3 run.py --upstream --bursts 32,192,7
+      - name: Discover four app faults and the historical HAL regression
+        run: python3 verify.py --upstream
+      - name: Rebuild and compare three pinned upstream receivers
+        run: python3 portcheck.py run
+      - name: Check F4 consumer against upstream and exercise cursor boundaries
+        run: |
+          "$CC" -std=c11 -O2 -Wall -Wextra -Werror bench/cursor.c bench/test_cursor.c -o build/test_cursor
+          build/test_cursor
+          python3 crosscheck.py --offline
+      - name: Run the bundled Cortex-M4 image in the peripheral model
+        if: matrix.compiler == 'gcc'
+        run: |
+          python3 -m venv build/venv
+          build/venv/bin/python -m pip install -r bench/requirements.txt
+          build/venv/bin/python board.py simulate
+          cmp build/board/simulation/model.bin bench/fixtures/model.bin
+  portable:
+    name: Offline replay and host adapters (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            compiler: python -m ziglang cc
+          - os: macos-15
+            compiler: clang
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Check captures with the Python standard library
+        run: python lab.py check
+      - name: Check callback origins and the hardware-derived input
+        run: |
+          python board.py origins
+          python -m incidents check
+          python -m unittest discover -s tests -p 'test_incident*.py' -v
+          python -m unittest discover -s tests -p test_provenance.py -v
+          python dma.py explain samples/09-hold.json --save build/prefix.json
+      - name: Check diagnostic replay
+        run: python -m unittest discover -s tests -p test_triage.py -v
+      - name: Check the USB sender with simulated backends
+        run: python -m unittest discover -s tests -p test_f103_external.py -v
+      - name: Install Zig for native Windows tests
+        if: runner.os == 'Windows'
+        run: "python -m pip install --only-binary=:all: ziglang==0.13.0"
+      - name: Exercise both HAL adapters with simulated peripherals
+        run: |
+          python -m unittest discover -s tests -p test_integration_cube.py -v
+          python -m unittest discover -s tests -p test_native_hold.py -v
+          python -m unittest discover -s tests -p test_cursor_report.py -v

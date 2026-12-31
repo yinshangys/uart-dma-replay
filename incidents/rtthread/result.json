@@ -1,0 +1,803 @@
+{
+  "schema": "uart-dma/rtthread-6547/v1",
+  "issue": "https://github.com/RT-Thread/rt-thread/pull/6547",
+  "path": "bsp/stm32/libraries/HAL_Drivers/drv_usart.c",
+  "revisions": {
+    "before": {
+      "commit": "5f7d9b3e0e905b6d17629d7c452e0358d5c24127",
+      "sha256": "cb665459d6b90c158c34cac9177abb98052c7373225b248ad9e0b949b7af20bf"
+    },
+    "after": {
+      "commit": "9c6d8d96ce57ea1387a621e7245ad0a99be7c5ed",
+      "sha256": "6c424420a017840ad0e6bf66e14b4fcf09bf878a9fba863bd640f453c1dba3b2"
+    }
+  },
+  "cases": [
+    {
+      "version": "before",
+      "ring": 8,
+      "route": "single",
+      "first": 1,
+      "last": 16,
+      "trials": 16,
+      "short": 9,
+      "missed_initial_ht": 13,
+      "sweep_sha256": "93c13312419c3f9ab56292b20867b23a7b513203abc2a2ac3f2237953fa20e3b",
+      "sample": {
+        "bursts": [
+          10
+        ],
+        "initial": 0,
+        "total": 2,
+        "events": [
+          {
+            "at": 4,
+            "irq": "HT",
+            "ndtr": 4,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 8,
+            "irq": "TC",
+            "ndtr": 8,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 10,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 2,
+            "saved": 6
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 8,
+      "route": "split",
+      "first": 8,
+      "last": 16,
+      "trials": 9,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "3eb2116d7c3c6c0324bb768a193c55d9015dbf9022a888385efa6939e3489d48",
+      "sample": {
+        "bursts": [
+          2,
+          8
+        ],
+        "initial": 0,
+        "total": 10,
+        "events": [
+          {
+            "at": 2,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 2,
+            "saved": 6
+          },
+          {
+            "at": 4,
+            "irq": "HT",
+            "ndtr": 4,
+            "reported": 2,
+            "saved": 4
+          },
+          {
+            "at": 8,
+            "irq": "TC",
+            "ndtr": 8,
+            "reported": 4,
+            "saved": 8
+          },
+          {
+            "at": 10,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 2,
+            "saved": 6
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 8,
+      "route": "late_tc",
+      "first": 9,
+      "last": 16,
+      "trials": 8,
+      "short": 8,
+      "missed_initial_ht": 8,
+      "sweep_sha256": "ce6f67b90e1d18d4d6015e76d55ba723fc8eac400860727c4389a4c1b91e8d4b",
+      "sample": {
+        "bursts": [
+          10
+        ],
+        "initial": 0,
+        "total": 2,
+        "events": [
+          {
+            "at": 4,
+            "irq": "HT",
+            "ndtr": 4,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 9,
+            "irq": "TC",
+            "ndtr": 7,
+            "reported": 1,
+            "saved": 7
+          },
+          {
+            "at": 10,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 1,
+            "saved": 6
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 128,
+      "route": "single",
+      "first": 1,
+      "last": 256,
+      "trials": 256,
+      "short": 129,
+      "missed_initial_ht": 193,
+      "sweep_sha256": "53059a97d98a330838edb5738fe8d3bae99360d78e15b5cb790fcdc4fd02d0ae",
+      "sample": {
+        "bursts": [
+          160
+        ],
+        "initial": 0,
+        "total": 32,
+        "events": [
+          {
+            "at": 64,
+            "irq": "HT",
+            "ndtr": 64,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 128,
+            "irq": "TC",
+            "ndtr": 128,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 160,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 32,
+            "saved": 96
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 128,
+      "route": "split",
+      "first": 128,
+      "last": 256,
+      "trials": 129,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "713fbda7cfb3e87f2083af3a5162bab2296bc12417d0c02b7037d3bd922913c6",
+      "sample": {
+        "bursts": [
+          32,
+          128
+        ],
+        "initial": 0,
+        "total": 160,
+        "events": [
+          {
+            "at": 32,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 32,
+            "saved": 96
+          },
+          {
+            "at": 64,
+            "irq": "HT",
+            "ndtr": 64,
+            "reported": 32,
+            "saved": 64
+          },
+          {
+            "at": 128,
+            "irq": "TC",
+            "ndtr": 128,
+            "reported": 64,
+            "saved": 128
+          },
+          {
+            "at": 160,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 32,
+            "saved": 96
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 128,
+      "route": "late_tc",
+      "first": 129,
+      "last": 256,
+      "trials": 128,
+      "short": 128,
+      "missed_initial_ht": 128,
+      "sweep_sha256": "27d76686ea7ae7973fd77d456699b205bddb3cba3eb9ffaa759738fa11bc8b9f",
+      "sample": {
+        "bursts": [
+          160
+        ],
+        "initial": 0,
+        "total": 32,
+        "events": [
+          {
+            "at": 64,
+            "irq": "HT",
+            "ndtr": 64,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 129,
+            "irq": "TC",
+            "ndtr": 127,
+            "reported": 1,
+            "saved": 127
+          },
+          {
+            "at": 160,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 31,
+            "saved": 96
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 512,
+      "route": "single",
+      "first": 1,
+      "last": 1024,
+      "trials": 1024,
+      "short": 513,
+      "missed_initial_ht": 769,
+      "sweep_sha256": "b3603a4ab2e811151c4f5f77d0b03a96761e9063ebb12757bb796479a5408634",
+      "sample": {
+        "bursts": [
+          640
+        ],
+        "initial": 0,
+        "total": 128,
+        "events": [
+          {
+            "at": 256,
+            "irq": "HT",
+            "ndtr": 256,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 512,
+            "irq": "TC",
+            "ndtr": 512,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 640,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 128,
+            "saved": 384
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 512,
+      "route": "split",
+      "first": 512,
+      "last": 1024,
+      "trials": 513,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "b84dec07221b8d6b306bd826c5c780cbb4d9bc4a2fbc1d84aae5833e1ab8c36c",
+      "sample": {
+        "bursts": [
+          128,
+          512
+        ],
+        "initial": 0,
+        "total": 640,
+        "events": [
+          {
+            "at": 128,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 128,
+            "saved": 384
+          },
+          {
+            "at": 256,
+            "irq": "HT",
+            "ndtr": 256,
+            "reported": 128,
+            "saved": 256
+          },
+          {
+            "at": 512,
+            "irq": "TC",
+            "ndtr": 512,
+            "reported": 256,
+            "saved": 512
+          },
+          {
+            "at": 640,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 128,
+            "saved": 384
+          }
+        ]
+      }
+    },
+    {
+      "version": "before",
+      "ring": 512,
+      "route": "late_tc",
+      "first": 513,
+      "last": 1024,
+      "trials": 512,
+      "short": 512,
+      "missed_initial_ht": 512,
+      "sweep_sha256": "928bd370a222f9474c3344cd2d0e4abb96456900eef8c63116d2ff12d3a59619",
+      "sample": {
+        "bursts": [
+          640
+        ],
+        "initial": 0,
+        "total": 128,
+        "events": [
+          {
+            "at": 256,
+            "irq": "HT",
+            "ndtr": 256,
+            "reported": 0,
+            "saved": 0
+          },
+          {
+            "at": 513,
+            "irq": "TC",
+            "ndtr": 511,
+            "reported": 1,
+            "saved": 511
+          },
+          {
+            "at": 640,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 127,
+            "saved": 384
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 8,
+      "route": "single",
+      "first": 1,
+      "last": 16,
+      "trials": 16,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "fb7ebde3ea81d42d5340a3125a13fa975cb1a5167c639b4d8257520f82a03c16",
+      "sample": {
+        "bursts": [
+          10
+        ],
+        "initial": 8,
+        "total": 10,
+        "events": [
+          {
+            "at": 4,
+            "irq": "HT",
+            "ndtr": 4,
+            "reported": 4,
+            "saved": 4
+          },
+          {
+            "at": 8,
+            "irq": "TC",
+            "ndtr": 8,
+            "reported": 4,
+            "saved": 8
+          },
+          {
+            "at": 10,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 2,
+            "saved": 6
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 8,
+      "route": "split",
+      "first": 8,
+      "last": 16,
+      "trials": 9,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "938bc5ec3a55496ea34215939c0777c335cad5ac1658cbeb63f8bbd84d6f2f41",
+      "sample": {
+        "bursts": [
+          2,
+          8
+        ],
+        "initial": 8,
+        "total": 10,
+        "events": [
+          {
+            "at": 2,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 2,
+            "saved": 6
+          },
+          {
+            "at": 4,
+            "irq": "HT",
+            "ndtr": 4,
+            "reported": 2,
+            "saved": 4
+          },
+          {
+            "at": 8,
+            "irq": "TC",
+            "ndtr": 8,
+            "reported": 4,
+            "saved": 8
+          },
+          {
+            "at": 10,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 2,
+            "saved": 6
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 8,
+      "route": "late_tc",
+      "first": 9,
+      "last": 16,
+      "trials": 8,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "aba740f816bf4b1d276b0bced59fa57cbcc9f8a1911738dbdcbc1d76bb85fef0",
+      "sample": {
+        "bursts": [
+          10
+        ],
+        "initial": 8,
+        "total": 10,
+        "events": [
+          {
+            "at": 4,
+            "irq": "HT",
+            "ndtr": 4,
+            "reported": 4,
+            "saved": 4
+          },
+          {
+            "at": 9,
+            "irq": "TC",
+            "ndtr": 7,
+            "reported": 5,
+            "saved": 7
+          },
+          {
+            "at": 10,
+            "irq": "IDLE",
+            "ndtr": 6,
+            "reported": 1,
+            "saved": 6
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 128,
+      "route": "single",
+      "first": 1,
+      "last": 256,
+      "trials": 256,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "e88dfa74190fc22ab908f376a1da249b33c9d3d13fa3343e31a968420c339268",
+      "sample": {
+        "bursts": [
+          160
+        ],
+        "initial": 128,
+        "total": 160,
+        "events": [
+          {
+            "at": 64,
+            "irq": "HT",
+            "ndtr": 64,
+            "reported": 64,
+            "saved": 64
+          },
+          {
+            "at": 128,
+            "irq": "TC",
+            "ndtr": 128,
+            "reported": 64,
+            "saved": 128
+          },
+          {
+            "at": 160,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 32,
+            "saved": 96
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 128,
+      "route": "split",
+      "first": 128,
+      "last": 256,
+      "trials": 129,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "7d5b46bbfa636c6b6da437954778ea456df4a848383ae6d5d27762111061c62b",
+      "sample": {
+        "bursts": [
+          32,
+          128
+        ],
+        "initial": 128,
+        "total": 160,
+        "events": [
+          {
+            "at": 32,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 32,
+            "saved": 96
+          },
+          {
+            "at": 64,
+            "irq": "HT",
+            "ndtr": 64,
+            "reported": 32,
+            "saved": 64
+          },
+          {
+            "at": 128,
+            "irq": "TC",
+            "ndtr": 128,
+            "reported": 64,
+            "saved": 128
+          },
+          {
+            "at": 160,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 32,
+            "saved": 96
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 128,
+      "route": "late_tc",
+      "first": 129,
+      "last": 256,
+      "trials": 128,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "ff617c6bd30ebaed30b688c8ff530e9e5cf9d4a229f64cca8737a1eba22cba1b",
+      "sample": {
+        "bursts": [
+          160
+        ],
+        "initial": 128,
+        "total": 160,
+        "events": [
+          {
+            "at": 64,
+            "irq": "HT",
+            "ndtr": 64,
+            "reported": 64,
+            "saved": 64
+          },
+          {
+            "at": 129,
+            "irq": "TC",
+            "ndtr": 127,
+            "reported": 65,
+            "saved": 127
+          },
+          {
+            "at": 160,
+            "irq": "IDLE",
+            "ndtr": 96,
+            "reported": 31,
+            "saved": 96
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 512,
+      "route": "single",
+      "first": 1,
+      "last": 1024,
+      "trials": 1024,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "bae4a69cc4c9350011e57d7f800936dbcf77c4e82fb9297f565c12c7eb3f72cf",
+      "sample": {
+        "bursts": [
+          640
+        ],
+        "initial": 512,
+        "total": 640,
+        "events": [
+          {
+            "at": 256,
+            "irq": "HT",
+            "ndtr": 256,
+            "reported": 256,
+            "saved": 256
+          },
+          {
+            "at": 512,
+            "irq": "TC",
+            "ndtr": 512,
+            "reported": 256,
+            "saved": 512
+          },
+          {
+            "at": 640,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 128,
+            "saved": 384
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 512,
+      "route": "split",
+      "first": 512,
+      "last": 1024,
+      "trials": 513,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "0f7777fa4fe07c411dcbb044bbd8c51b28e469f4db874fc73403a0a8e07fa643",
+      "sample": {
+        "bursts": [
+          128,
+          512
+        ],
+        "initial": 512,
+        "total": 640,
+        "events": [
+          {
+            "at": 128,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 128,
+            "saved": 384
+          },
+          {
+            "at": 256,
+            "irq": "HT",
+            "ndtr": 256,
+            "reported": 128,
+            "saved": 256
+          },
+          {
+            "at": 512,
+            "irq": "TC",
+            "ndtr": 512,
+            "reported": 256,
+            "saved": 512
+          },
+          {
+            "at": 640,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 128,
+            "saved": 384
+          }
+        ]
+      }
+    },
+    {
+      "version": "after",
+      "ring": 512,
+      "route": "late_tc",
+      "first": 513,
+      "last": 1024,
+      "trials": 512,
+      "short": 0,
+      "missed_initial_ht": 0,
+      "sweep_sha256": "ad4dd3535a029595e0d476cffd6c6c76e2ad0bfff86af44dc89bc9c98a4b8978",
+      "sample": {
+        "bursts": [
+          640
+        ],
+        "initial": 512,
+        "total": 640,
+        "events": [
+          {
+            "at": 256,
+            "irq": "HT",
+            "ndtr": 256,
+            "reported": 256,
+            "saved": 256
+          },
+          {
+            "at": 513,
+            "irq": "TC",
+            "ndtr": 511,
+            "reported": 257,
+            "saved": 511
+          },
+          {
+            "at": 640,
+            "irq": "IDLE",
+            "ndtr": 384,
+            "reported": 127,
+            "saved": 384
+          }
+        ]
+      }
+    }
+  ]
+}
